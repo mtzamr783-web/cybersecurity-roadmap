@@ -11,7 +11,7 @@
 <tr><td align="right" style="text-align:right">—</td><td align="right" style="text-align:right"><a href="#module-intro">مقدمة الوحدة</a></td><td align="right" style="text-align:right">تعريف لينكس وما تغطيه الوحدة</td></tr>
 <tr><td align="right" style="text-align:right">1</td><td dir="ltr" align="left" style="text-align:left"><a href="#room-1">Linux Fundamentals Part 1</a></td><td align="right" style="text-align:right"><a href="#t1-1">1.1 ما هو لينكس وعلاقته بالأمن السيبراني</a><br><a href="#t1-2">1.2 الـ Terminal والأوامر</a><br><a href="#t1-3">1.3 أوامر أساسية: whoami و echo و cat</a><br><a href="#t1-4">1.4 التنقل في نظام الملفات: pwd و ls و cd</a><br><a href="#t1-5">1.5 البحث: find و grep</a><br><a href="#t1-6">1.6 ربط الأوامر وإعادة التوجيه</a><br><a href="#t1-7">1.7 الزاوية الأمنية: لينكس في عمل المحلل</a><br><a href="#cmds-1">🧾 جدول أوامر الغرفة</a></td></tr>
 <tr><td align="right" style="text-align:right">2</td><td dir="ltr" align="left" style="text-align:left"><a href="#room-2">Linux Fundamentals Part 2</a></td><td align="right" style="text-align:right"><a href="#t2-1">2.1 الاتصال عن بعد: SSH</a><br><a href="#t2-2">2.2 هيكل الأدلة الشائعة</a><br><a href="#t2-3">2.3 المستخدمون والمجموعات والأذونات</a><br><a href="#t2-4">2.4 طلب المساعدة: help و man</a><br><a href="#t2-5">2.5 إدارة الملفات والمجلدات</a><br><a href="#t2-6">2.6 التبديل بين المستخدمين: su و sudo</a><br><a href="#t2-7">2.7 الزاوية الأمنية: SSH والمستخدمون والأذونات</a><br><a href="#cmds-2">🧾 جدول أوامر الغرفة</a></td></tr>
-<tr><td align="right" style="text-align:right">3</td><td dir="ltr" align="left" style="text-align:left"><a href="#room-3">Linux Fundamentals Part 3</a></td><td align="right" style="text-align:right"><a href="#t3-1">3.1 العمليات: PID و PPID و namespaces</a><br><a href="#t3-2">3.2 محررات النصوص: nano و vim</a><br><a href="#t3-3">3.3 تنزيل الملفات ونقلها</a><br><a href="#t3-4">3.4 إدارة العمليات: المراقبة والإنهاء والخلفية</a><br><a href="#t3-5">3.5 الخدمات: systemctl</a><br><a href="#t3-6">3.6 جدولة المهام: cron</a><br><a href="#t3-7">3.7 إدارة الحزم والمستودعات</a><br><a href="#t3-8">3.8 الزاوية الأمنية: السجلات</a><br><a href="#cmds-3">🧾 جدول أوامر الغرفة</a></td></tr>
+<tr><td align="right" style="text-align:right">3</td><td dir="ltr" align="left" style="text-align:left"><a href="#room-3">Linux Fundamentals Part 3</a></td><td align="right" style="text-align:right"><a href="#t3-1">3.1 العمليات: PID و PPID و namespaces</a><br><a href="#t3-2">3.2 محررات النصوص: nano و vim</a><br><a href="#t3-3">3.3 تنزيل الملفات ونقلها</a><br><a href="#t3-4">3.4 مراقبة العمليات وإنهاؤها</a><br><a href="#t3-5">3.5 المقدمة والخلفية</a><br><a href="#t3-6">3.6 الخدمات: systemctl</a><br><a href="#t3-7">3.7 جدولة المهام: cron</a><br><a href="#t3-8">3.8 إدارة الحزم والمستودعات</a><br><a href="#t3-9">3.9 الزاوية الأمنية: السجلات والأثر</a><br><a href="#cmds-3">🧾 جدول أوامر الغرفة</a></td></tr>
 </tbody>
 </table>
 
@@ -427,24 +427,24 @@ user@hostname:~$
 
 </td></tr></table>
 
-تعرض هذه الغرفة أدوات يستخدمها مدير لينكس يوميًا: تحرير الملفات، ونقلها وتنزيلها، وإدارة العمليات والخدمات، وجدولة المهام تلقائيًا، وتثبيت البرامج، وقراءة السجلات. والتطبيق على جهاز Ubuntu خاص بالموقع.
+تعرض هذه الغرفة أدوات يستخدمها مدير لينكس يوميًا: تحرير الملفات، ونقلها وتنزيلها، وإدارة العمليات والخدمات، وجدولة المهام تلقائيًا، وتثبيت البرامج، وقراءة السجلات. وتنمّي مهارات الأتمتة وإدارة الخدمات والتسجيل، والتطبيق على جهاز Ubuntu خاص بالموقع.
 
 <h2 dir="ltr" align="left" style="text-align:left">📌 Concepts Covered</h2>
 
 ### <a id="t3-1"></a>3.1 العمليات: PID و PPID و namespaces
 
-<b>العملية (Process)</b> برنامج يعمل حاليًا على الجهاز، وتعطيه النواة رقمًا خاصًا به يسمى <b>PID</b>. وبعض الأفكار الأساسية:
+<b>العملية (Process)</b> برنامج يعمل حاليًا على الجهاز، وتعطيه النواة رقمًا خاصًا به يسمى <b>PID</b>. وتأخذ العمليات الجديدة أرقامًا أعلى من سابقتها بالتسلسل. وبعض الأفكار الأساسية:
 
 <table dir="rtl" width="100%">
 <thead><tr><th align="center" style="text-align:center">المفهوم</th><th align="center" style="text-align:center">معناه</th></tr></thead>
 <tbody>
 <tr><td dir="ltr" align="center" style="text-align:center">PID</td><td align="center" style="text-align:center">رقم تعريف العملية</td></tr>
 <tr><td dir="ltr" align="center" style="text-align:center">PPID</td><td align="center" style="text-align:center">رقم عملية الأب التي بدأت هذه العملية</td></tr>
-<tr><td dir="ltr" align="center" style="text-align:center">systemd</td><td align="center" style="text-align:center">أول عملية تبدأ عند الإقلاع ورقمها 1، ومنها تتفرع بقية العمليات</td></tr>
-<tr><td dir="ltr" align="center" style="text-align:center">Namespaces</td><td align="center" style="text-align:center">تقسيم موارد الجهاز مثل المعالج والذاكرة إلى وحدات معزولة، فلا ترى كل مجموعة من العمليات غير نفسها</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center">systemd</td><td align="center" style="text-align:center">أول عملية تبدأ عند الإقلاع ورقمها 1، ومنها تتفرع بقية العمليات وتتقاسم موارد الجهاز</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center">Namespaces</td><td align="center" style="text-align:center">تقسيم موارد الجهاز مثل المعالج (CPU) والذاكرة (RAM) إلى وحدات، وعزل العمليات عن بعضها فلا ترى كل مجموعة غير نفسها</td></tr>
 </tbody></table>
 
-وهكذا تترتب العمليات في <b>شجرة أب وأبناء</b>: كل عملية بدأتها عملية أخرى، وجذر الشجرة هو <code dir="ltr">systemd</code>.
+وهكذا تترتب العمليات في <b>شجرة أب وأبناء</b>: كل عملية بدأتها عملية أخرى، وجذر الشجرة هو <code dir="ltr">systemd</code>. وهذه الشجرة مهمة في التحقيق، لأن معرفة أب العملية تكشف من أين جاءت.
 
 <p align="center">
   <img src="images/linux-process-tree.svg" width="820" alt="شجرة العمليات"><br>
@@ -455,13 +455,13 @@ user@hostname:~$
 
 ### <a id="t3-2"></a>3.2 محررات النصوص: nano و vim
 
-لتعديل الملفات من الـ Terminal نستخدم أحد محررين:
+لتعديل الملفات من الـ Terminal نستخدم أحد محررين. وفي الحالتين نفتح الملف بكتابة اسم المحرر ثم اسم الملف، وإن لم يكن موجودًا أنشأه المحرر عند الحفظ:
 
 <table dir="rtl" width="100%">
-<thead><tr><th align="center" style="text-align:center">المحرر</th><th align="center" style="text-align:center">طريقته</th></tr></thead>
+<thead><tr><th align="center" style="text-align:center">المحرر</th><th align="center" style="text-align:center">مميزاته</th></tr></thead>
 <tbody>
-<tr><td dir="ltr" align="center" style="text-align:center">nano</td><td align="center" style="text-align:center">بسيط وسهل، ويعرض اختصاراته أسفل الشاشة</td></tr>
-<tr><td dir="ltr" align="center" style="text-align:center">vim</td><td align="center" style="text-align:center">أقوى وأسرع بعد التعوّد عليه، وله أوضاع عمل مختلفة (Modes)</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center">nano</td><td align="center" style="text-align:center">بسيط وسهل للمبتدئين، ويعرض اختصاراته أسفل الشاشة، ويدعم البحث والنسخ واللصق والقفز إلى سطر معين</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center">vim</td><td align="center" style="text-align:center">أقوى وأسرع بعد التعوّد عليه، وقابل للتخصيص، ويلوّن الشيفرة، ويستهلك موارد قليلة، ويتوفر على أغلب الأنظمة، لكن تعلمه أصعب</td></tr>
 </tbody></table>
 
 ومن اختصارات <b>nano</b> المفيدة، ويُقصد بـ Ctrl الضغط عليه مع الحرف:
@@ -472,52 +472,66 @@ user@hostname:~$
 <tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Ctrl + O</code></td><td align="center" style="text-align:center">حفظ الملف</td></tr>
 <tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Ctrl + X</code></td><td align="center" style="text-align:center">الخروج من المحرر</td></tr>
 <tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Ctrl + W</code></td><td align="center" style="text-align:center">البحث عن نص</td></tr>
-<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Ctrl + K</code></td><td align="center" style="text-align:center">قص السطر الحالي</td></tr>
 <tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Alt + 6</code></td><td align="center" style="text-align:center">نسخ السطر الحالي</td></tr>
-<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Ctrl + U</code></td><td align="center" style="text-align:center">لصق ما قصصناه أو نسخناه</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Ctrl + K</code></td><td align="center" style="text-align:center">قص السطر الحالي</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Ctrl + U</code></td><td align="center" style="text-align:center">لصق ما نسخناه أو قصصناه</td></tr>
 <tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Ctrl + _</code></td><td align="center" style="text-align:center">القفز إلى رقم سطر معين</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Ctrl + C</code></td><td align="center" style="text-align:center">عرض رقم السطر الحالي</td></tr>
 </tbody></table>
 
-أما <b>vim</b> فيفتح في وضع التنقل، ونستخدم منه:
+أما <b>vim</b> فله أوضاع عمل (Modes) مختلفة: يفتح في وضع التنقل (Normal)، ومنه ننتقل إلى وضع الإدخال للكتابة أو وضع الأوامر:
 
 <table dir="rtl" width="100%">
 <thead><tr><th align="center" style="text-align:center">الأمر</th><th align="center" style="text-align:center">وظيفته</th></tr></thead>
 <tbody>
-<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">i</code></td><td align="center" style="text-align:center">وضع الإدخال للكتابة في الملف</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">i</code></td><td align="center" style="text-align:center">الدخول إلى وضع الإدخال للكتابة</td></tr>
 <tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Esc</code></td><td align="center" style="text-align:center">العودة إلى وضع التنقل</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">/text</code></td><td align="center" style="text-align:center">البحث عن نص</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">dd</code></td><td align="center" style="text-align:center">حذف السطر الحالي</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">yy</code></td><td align="center" style="text-align:center">نسخ السطر الحالي</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">p</code></td><td align="center" style="text-align:center">لصق ما نسخناه</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">u</code></td><td align="center" style="text-align:center">تراجع عن آخر تعديل</td></tr>
 <tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">:w</code></td><td align="center" style="text-align:center">حفظ الملف</td></tr>
 <tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">:q</code></td><td align="center" style="text-align:center">الخروج</td></tr>
 <tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">:wq</code></td><td align="center" style="text-align:center">حفظ ثم خروج</td></tr>
 <tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">:q!</code></td><td align="center" style="text-align:center">خروج دون حفظ</td></tr>
-<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">/text</code></td><td align="center" style="text-align:center">بحث عن نص</td></tr>
 </tbody></table>
 
-وإذا لم يكن المحرر موجودًا على الجهاز ثبّتناه بإدارة الحزم (الموضوع 3.7).
+وللتدرب على vim يوجد الأمر <code dir="ltr">vimtutor</code>. وإذا لم يكن المحرر موجودًا على الجهاز ثبّتناه بإدارة الحزم (الموضوع 3.8).
 
 ### <a id="t3-3"></a>3.3 تنزيل الملفات ونقلها
 
-نحتاج أحيانًا إلى جلب ملف من جهاز أو إرساله إليه، وهذه أدوات ذلك:
+نحتاج أحيانًا إلى جلب ملف من جهاز أو إرساله إليه. وأول أداة هي <b>wget</b> لتنزيل الملفات من خوادم الويب عبر الأمر <code dir="ltr">wget &lt;url&gt;</code>، ومن خياراتها:
 
 <table dir="rtl" width="100%">
-<thead><tr><th align="center" style="text-align:center">الأمر</th><th align="center" style="text-align:center">وظيفته</th></tr></thead>
+<thead><tr><th align="center" style="text-align:center">الخيار</th><th align="center" style="text-align:center">معناه</th></tr></thead>
 <tbody>
-<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">wget &lt;url&gt;</code></td><td align="center" style="text-align:center">تنزيل ملف من الإنترنت أو من خادم ويب</td></tr>
-<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">scp &lt;source&gt; &lt;destination&gt;</code></td><td align="center" style="text-align:center">نسخ ملف بين جهازين عبر SSH</td></tr>
-<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">python3 -m http.server</code></td><td align="center" style="text-align:center">تحويل المجلد الحالي إلى خادم ويب بسيط</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">-O &lt;name&gt;</code></td><td align="center" style="text-align:center">حفظ الملف باسم نختاره</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">-c</code></td><td align="center" style="text-align:center">استكمال تنزيل لم يكتمل</td></tr>
 </tbody></table>
 
-وفي <b>scp</b> نكتب الجهاز البعيد بصيغة <code dir="ltr">user@ip:path</code>. فإذا كان المصدر بعيدًا والوجهة محلية فهذا <b>تنزيل</b>، وإن انعكس الوضع فهذا <b>رفع</b>. ويشترط أن تكون خدمة SSH تعمل على الجهاز البعيد وأن نملك بيانات دخوله.
+والأداة الثانية <b>scp (Secure Copy)</b> تنسخ الملفات بين جهازين عبر SSH، فتشفّر النقل. وصيغتها <code dir="ltr">scp &lt;source&gt; &lt;destination&gt;</code>، ونكتب الجهاز البعيد بصيغة <code dir="ltr">user@ip:path</code>. والاتجاه يتحدد بمن هو المصدر ومن هو الوجهة:
 
-وطريقة الخادم البسيط على خطوتين:
+<table dir="rtl" width="100%">
+<thead><tr><th align="center" style="text-align:center">العملية</th><th align="center" style="text-align:center">الصيغة</th></tr></thead>
+<tbody>
+<tr><td align="center" style="text-align:center">رفع ملف من جهازنا إلى البعيد</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">scp &lt;local-file&gt; &lt;user&gt;@&lt;ip&gt;:&lt;remote-path&gt;</code></td></tr>
+<tr><td align="center" style="text-align:center">تنزيل ملف من البعيد إلى جهازنا</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">scp &lt;user&gt;@&lt;ip&gt;:&lt;remote-file&gt; &lt;local-path&gt;</code></td></tr>
+</tbody></table>
+
+ويشترط أن تكون خدمة SSH تعمل على الجهاز البعيد وأن نملك بيانات دخوله. ومن خياراتها <code dir="ltr">-r</code> لنسخ مجلد كامل، و<code dir="ltr">-P</code> لتحديد منفذ SSH إن لم يكن الافتراضي.
+
+والأداة الثالثة هي <b>خادم الويب البسيط</b> من بايثون، لتقديم ملفات جهازنا للآخرين:
 
 <table dir="rtl" width="100%">
 <thead><tr><th align="center" style="text-align:center">الخطوة</th><th align="center" style="text-align:center">الجهاز</th><th align="center" style="text-align:center">ما يحدث</th></tr></thead>
 <tbody>
-<tr><td dir="ltr" align="center" style="text-align:center">1</td><td align="center" style="text-align:center">البعيد</td><td align="center" style="text-align:center">نشغّل <code dir="ltr">python3 -m http.server</code> فيعرض ملفات مجلده على الشبكة</td></tr>
-<tr><td dir="ltr" align="center" style="text-align:center">2</td><td align="center" style="text-align:center">الحالي</td><td align="center" style="text-align:center">ننزّل الملف منه بـ <code dir="ltr">wget</code> عبر عنوان الجهاز البعيد</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center">1</td><td align="center" style="text-align:center">البعيد</td><td align="center" style="text-align:center">نشغّل <code dir="ltr">python3 -m http.server</code> في المجلد المطلوب فيعرض ملفاته على الشبكة، والمنفذ الافتراضي 8000 ويمكن تغييره بكتابة رقم آخر بعده</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center">2</td><td align="center" style="text-align:center">الحالي</td><td align="center" style="text-align:center">ننزّل الملف منه بـ <code dir="ltr">wget</code> مع عنوان الجهاز البعيد والمنفذ</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center">3</td><td align="center" style="text-align:center">البعيد</td><td align="center" style="text-align:center">نوقف الخادم بالضغط على <code dir="ltr">Ctrl + C</code> بعد الانتهاء</td></tr>
 </tbody></table>
 
-### <a id="t3-4"></a>3.4 إدارة العمليات: المراقبة والإنهاء والخلفية
+### <a id="t3-4"></a>3.4 مراقبة العمليات وإنهاؤها
 
 لمراقبة العمليات نستخدم:
 
@@ -529,17 +543,33 @@ user@hostname:~$
 <tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">top</code></td><td align="center" style="text-align:center">عرض حي يتحدث باستمرار للعمليات واستهلاكها للموارد، ونخرج منه بـ <code dir="ltr">q</code></td></tr>
 </tbody></table>
 
-والفرق أن <code dir="ltr">ps</code> يعرض لحظة واحدة، و<code dir="ltr">top</code> يتابع التغيّر لحظة بلحظة. ولإيقاف عملية نرسل إليها <b>إشارة (Signal)</b> بالأمر <code dir="ltr">kill &lt;PID&gt;</code>:
+والفرق أن <code dir="ltr">ps</code> يعرض لحظة واحدة، و<code dir="ltr">top</code> يتابع التغيّر لحظة بلحظة. وأهم الأعمدة التي نقرأها:
 
 <table dir="rtl" width="100%">
-<thead><tr><th align="center" style="text-align:center">الإشارة</th><th align="center" style="text-align:center">معناها</th></tr></thead>
+<thead><tr><th align="center" style="text-align:center">العمود</th><th align="center" style="text-align:center">معناه</th></tr></thead>
 <tbody>
-<tr><td dir="ltr" align="center" style="text-align:center">SIGTERM</td><td align="center" style="text-align:center">طلب إنهاء بهدوء ليغلق البرنامج نفسه، وهي الافتراضية</td></tr>
-<tr><td dir="ltr" align="center" style="text-align:center">SIGKILL</td><td align="center" style="text-align:center">إنهاء قسري فوري دون أي تنظيف</td></tr>
-<tr><td dir="ltr" align="center" style="text-align:center">SIGSTOP</td><td align="center" style="text-align:center">إيقاف مؤقت للعملية دون إنهائها</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center">USER</td><td align="center" style="text-align:center">صاحب العملية</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center">PID</td><td align="center" style="text-align:center">رقم العملية</td></tr>
+<tr><td align="center" style="text-align:center">%CPU و %MEM</td><td align="center" style="text-align:center">نسبة استهلاك المعالج والذاكرة</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center">STAT</td><td align="center" style="text-align:center">حالة العملية</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center">COMMAND</td><td align="center" style="text-align:center">الأمر الذي شغّلها</td></tr>
 </tbody></table>
 
-ونحدد الإشارة بالصيغة <code dir="ltr">kill -&lt;signal&gt; &lt;PID&gt;</code>. ومن جهة أخرى، يعمل الأمر عادة في <b>المقدمة (Foreground)</b> ونبقى ننتظره، أما في <b>الخلفية (Background)</b> فيعمل ونكمل نحن عملنا:
+ولإيقاف عملية نرسل إليها <b>إشارة (Signal)</b> بالأمر <code dir="ltr">kill &lt;PID&gt;</code>، والإشارة الافتراضية هي SIGTERM:
+
+<table dir="rtl" width="100%">
+<thead><tr><th align="center" style="text-align:center">الإشارة</th><th align="center" style="text-align:center">رقمها</th><th align="center" style="text-align:center">معناها</th></tr></thead>
+<tbody>
+<tr><td dir="ltr" align="center" style="text-align:center">SIGTERM</td><td dir="ltr" align="center" style="text-align:center">15</td><td align="center" style="text-align:center">طلب إنهاء بهدوء ليغلق البرنامج نفسه وينظّف ما فتحه</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center">SIGKILL</td><td dir="ltr" align="center" style="text-align:center">9</td><td align="center" style="text-align:center">إنهاء قسري فوري دون أي تنظيف</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center">SIGSTOP</td><td dir="ltr" align="center" style="text-align:center">19</td><td align="center" style="text-align:center">إيقاف مؤقت للعملية دون إنهائها</td></tr>
+</tbody></table>
+
+ونحدد الإشارة بالصيغة <code dir="ltr">kill -&lt;signal&gt; &lt;PID&gt;</code>، ونبدأ دائمًا بـ SIGTERM وننتقل إلى SIGKILL إذا لم تستجب العملية.
+
+### <a id="t3-5"></a>3.5 المقدمة والخلفية
+
+يعمل الأمر عادة في <b>المقدمة (Foreground)</b> فنبقى ننتظره حتى ينتهي ولا نستطيع كتابة أمر آخر، أما في <b>الخلفية (Background)</b> فيعمل وتبقى الشاشة لنا. ونتحكم في ذلك بما يلي:
 
 <table dir="rtl" width="100%">
 <thead><tr><th align="center" style="text-align:center">الطريقة</th><th align="center" style="text-align:center">النتيجة</th></tr></thead>
@@ -548,13 +578,14 @@ user@hostname:~$
 <tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Ctrl + Z</code></td><td align="center" style="text-align:center">إيقاف الأمر الجاري مؤقتًا</td></tr>
 <tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">bg</code></td><td align="center" style="text-align:center">متابعة الأمر الموقوف في الخلفية</td></tr>
 <tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">fg</code></td><td align="center" style="text-align:center">إرجاع عملية من الخلفية إلى المقدمة</td></tr>
-<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">jobs</code></td><td align="center" style="text-align:center">عرض ما يعمل في الخلفية</td></tr>
-<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">kill %&lt;n&gt;</code></td><td align="center" style="text-align:center">إنهاء مهمة خلفية برقمها في <code dir="ltr">jobs</code></td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">jobs</code></td><td align="center" style="text-align:center">عرض ما يعمل في الخلفية وأرقامها</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Ctrl + C</code></td><td align="center" style="text-align:center">إنهاء الأمر الذي يعمل في المقدمة</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">kill %&lt;n&gt;</code></td><td align="center" style="text-align:center">إنهاء مهمة خلفية برقمها في <code dir="ltr">jobs</code>، أو بـ <code dir="ltr">kill &lt;PID&gt;</code></td></tr>
 </tbody></table>
 
-### <a id="t3-5"></a>3.5 الخدمات: systemctl
+### <a id="t3-6"></a>3.6 الخدمات: systemctl
 
-<b>الخدمة (Service)</b> عملية تعمل في الخلفية باستمرار، مثل خادم الويب. ونتحكم فيها بالأمر <code dir="ltr">systemctl &lt;option&gt; &lt;service&gt;</code>، ولاحظ أن لكل أمر نطاقًا:
+<b>الخدمة (Service)</b> عملية تعمل في الخلفية باستمرار، مثل خادم الويب وخدمة SSH، ويديرها <code dir="ltr">systemd</code> الذي ذكرناه. ونتحكم فيها بالأمر <code dir="ltr">systemctl &lt;option&gt; &lt;service&gt;</code>، ولاحظ أن لكل خيار نطاقًا:
 
 <table dir="rtl" width="100%">
 <thead><tr><th align="center" style="text-align:center">الخيار</th><th align="center" style="text-align:center">وظيفته</th><th align="center" style="text-align:center">متى يسري</th></tr></thead>
@@ -567,11 +598,16 @@ user@hostname:~$
 <tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">disable</code></td><td align="center" style="text-align:center">إلغاء تشغيلها عند الإقلاع</td><td align="center" style="text-align:center">عند الإقلاع القادم</td></tr>
 </tbody></table>
 
-فتشغيل الخدمة الآن لا يعني أنها ستعمل بعد إعادة التشغيل، وتفعيلها عند الإقلاع لا يشغّلها حالًا.
+فتشغيل الخدمة الآن لا يعني أنها ستعمل بعد إعادة التشغيل، وتفعيلها عند الإقلاع لا يشغّلها حالًا. ولتشغيل خدمة الآن وعند كل إقلاع نستخدم الأمرين معًا.
 
-### <a id="t3-6"></a>3.6 جدولة المهام: cron
+### <a id="t3-7"></a>3.7 جدولة المهام: cron
 
 لتنفيذ مهمة في وقت محدد أو بشكل دوري نستخدم <b>cron</b>، وهي الخدمة التي تقرأ جداول المهام. وكل جدول يسمى <b>crontab</b>، وفيه سطر لكل مهمة من <b>6 قيم</b>:
+
+<p align="center">
+  <img src="images/linux-cron-fields.svg" width="760" alt="قيم سطر crontab"><br>
+  <sub>خمس قيم للوقت ثم الأمر المراد تنفيذه</sub>
+</p>
 
 <table dir="rtl" width="100%">
 <thead><tr><th align="center" style="text-align:center">القيمة</th><th align="center" style="text-align:center">معناها</th><th align="center" style="text-align:center">المدى</th></tr></thead>
@@ -584,7 +620,19 @@ user@hostname:~$
 <tr><td dir="ltr" align="center" style="text-align:center">6</td><td align="center" style="text-align:center">الأمر المطلوب تنفيذه (CMD)</td><td align="center" style="text-align:center">أي أمر</td></tr>
 </tbody></table>
 
-والرمز <code dir="ltr">*</code> في أي خانة يعني <b>كل قيمة</b>. وللتعامل مع الجدول:
+ونكتب في خانات الوقت رموزًا تحدد القيم:
+
+<table dir="rtl" width="100%">
+<thead><tr><th align="center" style="text-align:center">الرمز</th><th align="center" style="text-align:center">معناه</th></tr></thead>
+<tbody>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">*</code></td><td align="center" style="text-align:center">كل قيمة</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">*/n</code></td><td align="center" style="text-align:center">كل n وحدة</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">a,b</code></td><td align="center" style="text-align:center">قائمة قيم</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">a-b</code></td><td align="center" style="text-align:center">مدى من القيم</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">@reboot</code></td><td align="center" style="text-align:center">اختصار يشغّل المهمة عند كل إقلاع بدل خانات الوقت</td></tr>
+</tbody></table>
+
+وللتعامل مع الجداول:
 
 <table dir="rtl" width="100%">
 <thead><tr><th align="center" style="text-align:center">الأمر</th><th align="center" style="text-align:center">وظيفته</th></tr></thead>
@@ -593,24 +641,35 @@ user@hostname:~$
 <tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">crontab -l</code></td><td align="center" style="text-align:center">عرض المهام المجدولة مسبقًا</td></tr>
 </tbody></table>
 
-### <a id="t3-7"></a>3.7 إدارة الحزم والمستودعات
+وتوجد جداول أخرى للنظام في <code dir="ltr">/etc/crontab</code> ومجلد <code dir="ltr">/etc/cron.d</code>، وجداول المستخدمين تُحفظ في <code dir="ltr">/var/spool/cron/crontabs</code>.
 
-البرامج في Ubuntu تأتي على شكل <b>حزم (Packages)</b> من <b>مستودعات (Repositories)</b>، وهي خوادم تحفظ الحزم. ولإضافة مستودع جديد نضيفه إلى قائمة المصادر، ونضيف معه <b>مفتاح GPG</b> الخاص به، وهو ما يتحقق به النظام أن الحزم أصلية ولم يُعبث بها. وأوامر الإدارة:
+### <a id="t3-8"></a>3.8 إدارة الحزم والمستودعات
+
+البرامج في Ubuntu تأتي على شكل <b>حزم (Packages)</b> من <b>مستودعات (Repositories)</b>، وهي خوادم تحفظ الحزم. والمستودعات المسجلة في الجهاز مكانها <code dir="ltr">/etc/apt/sources.list</code> والمجلد <code dir="ltr">/etc/apt/sources.list.d</code>. ولإضافة برنامج من مستودع خارجي نمشي بهذا الترتيب:
+
+<p align="center">
+  <img src="images/linux-apt-repository-flow.svg" width="820" alt="تثبيت برنامج من مستودع جديد"><br>
+  <sub>المفتاح أولًا، ثم المستودع، ثم التحديث، ثم التثبيت</sub>
+</p>
+
+و<b>مفتاح GPG</b> هو ما يتحقق به النظام أن الحزم أصلية ولم يُعبث بها، فلا نضيف مستودعًا دون مفتاحه. وأوامر الإدارة:
 
 <table dir="rtl" width="100%">
 <thead><tr><th align="center" style="text-align:center">الأمر</th><th align="center" style="text-align:center">وظيفته</th></tr></thead>
 <tbody>
 <tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">sudo apt update</code></td><td align="center" style="text-align:center">تحديث قوائم الحزم المتاحة</td></tr>
 <tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">sudo apt upgrade</code></td><td align="center" style="text-align:center">ترقية الحزم المثبتة إلى أحدث إصدار</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">apt search &lt;name&gt;</code></td><td align="center" style="text-align:center">البحث عن حزمة</td></tr>
 <tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">sudo apt install &lt;package&gt;</code></td><td align="center" style="text-align:center">تثبيت حزمة</td></tr>
 <tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">sudo apt remove &lt;package&gt;</code></td><td align="center" style="text-align:center">حذف حزمة</td></tr>
 <tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">sudo add-apt-repository &lt;repo&gt;</code></td><td align="center" style="text-align:center">إضافة مستودع جديد</td></tr>
 <tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">sudo dpkg -i &lt;file.deb&gt;</code></td><td align="center" style="text-align:center">تثبيت حزمة محمّلة مسبقًا على الجهاز</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">dpkg -l</code></td><td align="center" style="text-align:center">عرض الحزم المثبتة</td></tr>
 </tbody></table>
 
 والأداة <code dir="ltr">dpkg</code> تتعامل مع ملفات <code dir="ltr">.deb</code> مباشرة، بينما <code dir="ltr">apt</code> يحمّلها من المستودعات ويحل اعتمادياتها.
 
-### <a id="t3-8"></a>3.8 الزاوية الأمنية: السجلات
+### <a id="t3-9"></a>3.9 الزاوية الأمنية: السجلات والأثر
 
 <b>السجلات (Logs)</b> هي ذاكرة النظام، وفيها يجد المحلل أثر ما حدث. ومكانها الرئيسي <code dir="ltr">/var/log</code>، وأهم ما فيها:
 
@@ -618,13 +677,27 @@ user@hostname:~$
 <thead><tr><th align="center" style="text-align:center">السجل</th><th align="center" style="text-align:center">المسار</th><th align="center" style="text-align:center">ما يسجله</th></tr></thead>
 <tbody>
 <tr><td align="center" style="text-align:center">المصادقة</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">/var/log/auth.log</code></td><td align="center" style="text-align:center">محاولات الدخول واستخدام sudo</td></tr>
-<tr><td align="center" style="text-align:center">النظام العام</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">/var/log/syslog</code></td><td align="center" style="text-align:center">أحداث النظام والخدمات</td></tr>
+<tr><td align="center" style="text-align:center">النظام العام</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">/var/log/syslog</code></td><td align="center" style="text-align:center">أحداث النظام والخدمات، ومنها مهام cron</td></tr>
+<tr><td align="center" style="text-align:center">النواة</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">/var/log/kern.log</code></td><td align="center" style="text-align:center">رسائل نواة النظام</td></tr>
+<tr><td align="center" style="text-align:center">الحزم</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">/var/log/dpkg.log</code></td><td align="center" style="text-align:center">التثبيت والحذف</td></tr>
 <tr><td align="center" style="text-align:center">خادم الويب</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">/var/log/apache2/</code></td><td align="center" style="text-align:center">الطلبات الواردة في <code dir="ltr">access.log</code> والأخطاء في <code dir="ltr">error.log</code></td></tr>
 <tr><td align="center" style="text-align:center">جدار الحماية</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">/var/log/ufw.log</code></td><td align="center" style="text-align:center">الاتصالات التي سُمح بها أو حُجبت</td></tr>
 <tr><td align="center" style="text-align:center">مراقبة الاختراق العنيف</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">/var/log/fail2ban.log</code></td><td align="center" style="text-align:center">العناوين التي حُجبت بعد محاولات دخول متكررة</td></tr>
 </tbody></table>
 
-وتُحفظ السجلات القديمة بنظام <b>تناوب السجلات (Log Rotation)</b>: تؤرشف الملفات وتضغطها وتحذف الأقدم لئلا تمتلئ المساحة، فنجد ملفات مثل <code dir="ltr">auth.log.1</code> أو <code dir="ltr">auth.log.2.gz</code>. وعند التحليل نمشي بهذا الترتيب:
+وتُحفظ السجلات القديمة بنظام <b>تناوب السجلات (Log Rotation)</b> الذي يؤرشف الملفات ويضغطها ويحذف الأقدم لئلا تمتلئ المساحة، فنجد ملفات مثل <code dir="ltr">auth.log.1</code> أو <code dir="ltr">auth.log.2.gz</code>، وإعداداته في <code dir="ltr">/etc/logrotate.conf</code> والمجلد <code dir="ltr">/etc/logrotate.d</code>. وفي سجل خادم الويب نقرأ لكل طلب:
+
+<table dir="rtl" width="100%">
+<thead><tr><th align="center" style="text-align:center">الحقل</th><th align="center" style="text-align:center">يدل على</th></tr></thead>
+<tbody>
+<tr><td align="center" style="text-align:center">عنوان IP</td><td align="center" style="text-align:center">من أرسل الطلب</td></tr>
+<tr><td align="center" style="text-align:center">الوقت</td><td align="center" style="text-align:center">متى وصل الطلب</td></tr>
+<tr><td align="center" style="text-align:center">الطلب</td><td align="center" style="text-align:center">الطريقة والملف المطلوب</td></tr>
+<tr><td align="center" style="text-align:center">رمز الحالة</td><td align="center" style="text-align:center">نتيجة الطلب: 2xx نجاح، و3xx إعادة توجيه، و4xx خطأ من الطالب، و5xx خطأ من الخادم</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center">User-Agent</td><td align="center" style="text-align:center">البرنامج الذي أرسل الطلب</td></tr>
+</tbody></table>
+
+وعند التحليل نمشي بهذا الترتيب:
 
 <table dir="rtl" width="100%">
 <thead><tr><th align="center" style="text-align:center">الخطوة</th><th align="center" style="text-align:center">ماذا نفعل</th></tr></thead>
@@ -640,16 +713,27 @@ user@hostname:~$
 <table dir="rtl" width="100%">
 <thead><tr><th align="center" style="text-align:center">سؤال المحلل</th><th align="center" style="text-align:center">الأمر</th></tr></thead>
 <tbody>
-<tr><td align="center" style="text-align:center">ما السجلات الموجودة؟</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">ls -lh /var/log</code></td></tr>
 <tr><td align="center" style="text-align:center">ما آخر الأحداث؟</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">tail -n 20 /var/log/syslog</code></td></tr>
 <tr><td align="center" style="text-align:center">كيف نراقب سجلًا مباشرة؟</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">tail -f /var/log/auth.log</code></td></tr>
 <tr><td align="center" style="text-align:center">كيف نتصفح سجلًا طويلًا؟</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">less /var/log/apache2/access.log</code></td></tr>
 <tr><td align="center" style="text-align:center">كيف نبحث في السجلات المضغوطة؟</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">zgrep "Failed" /var/log/auth.log.*.gz</code></td></tr>
-<tr><td align="center" style="text-align:center">هل هناك مهام مجدولة مشبوهة؟</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">crontab -l</code></td></tr>
-<tr><td align="center" style="text-align:center">هل هناك عمليات غير مألوفة؟</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">ps aux</code></td></tr>
+<tr><td align="center" style="text-align:center">ما سجلات خدمة معينة؟</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">journalctl -u &lt;service&gt;</code></td></tr>
+<tr><td align="center" style="text-align:center">من سجّل دخوله مؤخرًا؟</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">last</code></td></tr>
+<tr><td align="center" style="text-align:center">من فشلت محاولات دخوله؟</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">sudo lastb</code></td></tr>
 </tbody></table>
 
-وتذكّر أن المهاجم يستفيد من هذه الأدوات نفسها: فالخادم البسيط <code dir="ltr">http.server</code> يُستخدم لنقل الملفات، ومهام cron قد تُستخدم لإبقاء الوصول بعد إعادة التشغيل، لذلك نراجعها مع العمليات والخدمات.
+وقد يكون السجل الحالي غير مقروء بصلاحياتنا بينما نسخته القديمة في المجلد نفسه مقروءة. ثم نفحص أماكن بقاء المهاجم بعد الدخول:
+
+<table dir="rtl" width="100%">
+<thead><tr><th align="center" style="text-align:center">ما نفحصه</th><th align="center" style="text-align:center">الأمر</th></tr></thead>
+<tbody>
+<tr><td align="center" style="text-align:center">عمليات غير مألوفة</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">ps aux</code></td></tr>
+<tr><td align="center" style="text-align:center">خدمات مفعّلة عند الإقلاع</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">systemctl list-unit-files --state=enabled</code></td></tr>
+<tr><td align="center" style="text-align:center">مهام مجدولة مشبوهة</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">crontab -l</code></td></tr>
+<tr><td align="center" style="text-align:center">برامج ثُبّتت حديثًا</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">grep " install " /var/log/dpkg.log</code></td></tr>
+</tbody></table>
+
+وتذكّر أن المهاجم يستفيد من الأدوات نفسها: فالخادم البسيط <code dir="ltr">http.server</code> يُستخدم لنقل الملفات، ومهام cron وخدمات systemd تُستخدم لإبقاء الوصول بعد إعادة التشغيل.
 
 ## <a id="cmds-3"></a>🧾 جدول أوامر الغرفة
 
@@ -668,15 +752,16 @@ user@hostname:~$
 <tr><td dir="ltr" align="left" style="text-align:left"><code>systemctl</code></td><td align="right" style="text-align:right">تشغيل الخدمات وإيقافها وتفعيلها عند الإقلاع</td></tr>
 <tr><td dir="ltr" align="left" style="text-align:left"><code>crontab -e / -l</code></td><td align="right" style="text-align:right">تعديل المهام المجدولة أو عرضها</td></tr>
 <tr><td dir="ltr" align="left" style="text-align:left"><code>apt update / upgrade</code></td><td align="right" style="text-align:right">تحديث قوائم الحزم وترقيتها</td></tr>
-<tr><td dir="ltr" align="left" style="text-align:left"><code>apt install / remove</code></td><td align="right" style="text-align:right">تثبيت حزمة أو حذفها</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>apt install / remove / search</code></td><td align="right" style="text-align:right">تثبيت حزمة أو حذفها أو البحث عنها</td></tr>
 <tr><td dir="ltr" align="left" style="text-align:left"><code>add-apt-repository</code></td><td align="right" style="text-align:right">إضافة مستودع جديد</td></tr>
-<tr><td dir="ltr" align="left" style="text-align:left"><code>dpkg -i</code></td><td align="right" style="text-align:right">تثبيت حزمة من ملف deb</td></tr>
-<tr><td dir="ltr" align="left" style="text-align:left"><code>tail / less</code></td><td align="right" style="text-align:right">قراءة السجلات</td></tr>
-<tr><td dir="ltr" align="left" style="text-align:left"><code>zgrep</code></td><td align="right" style="text-align:right">البحث داخل السجلات المضغوطة</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>dpkg -i / -l</code></td><td align="right" style="text-align:right">تثبيت ملف حزمة deb أو عرض المثبت</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>tail / less / zgrep</code></td><td align="right" style="text-align:right">قراءة السجلات والبحث فيها، ومنها المضغوطة</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>journalctl</code></td><td align="right" style="text-align:right">قراءة سجلات systemd</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>last / lastb</code></td><td align="right" style="text-align:right">عرض عمليات الدخول الناجحة والفاشلة</td></tr>
 </tbody></table>
 
 ## 🛡 نصيحة للمحلل الأمني
 
-ابدأ بالسؤال: ماذا يعمل على الجهاز الآن ومن شغّله؟ وراجع العمليات <code dir="ltr">ps aux</code> والخدمات والمهام المجدولة، ثم ارجع إلى السجلات لتعرف متى بدأ ذلك. واحفظ الأدلة قبل أي إنهاء لعملية أو تعديل في النظام.
+ابدأ بالسؤال: ماذا يعمل على الجهاز الآن ومن شغّله؟ وراجع العمليات والخدمات والمهام المجدولة، ثم ارجع إلى السجلات لتعرف متى بدأ ذلك. واحفظ الأدلة قبل أي إنهاء لعملية أو تعديل في النظام.
 
 </div>
