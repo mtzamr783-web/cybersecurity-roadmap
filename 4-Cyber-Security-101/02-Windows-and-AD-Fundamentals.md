@@ -10,6 +10,7 @@
 <tbody>
 <tr><td align="right" style="text-align:right">—</td><td align="right" style="text-align:right"><a href="#module-intro">مقدمة الوحدة</a></td><td align="right" style="text-align:right">تعريف ويندوز وما تغطيه الوحدة</td></tr>
 <tr><td align="right" style="text-align:right">1</td><td dir="ltr" align="left" style="text-align:left"><a href="#room-1">Windows Fundamentals Part 1</a></td><td align="right" style="text-align:right"><a href="#t1-1">1.1 ما هو ويندوز وإصداراته</a><br><a href="#t1-2">1.2 سطح المكتب وواجهة المستخدم الرسومية</a><br><a href="#t1-3">1.3 نظام الملفات NTFS</a><br><a href="#t1-4">1.4 مجلدات النظام ومتغيرات البيئة</a><br><a href="#t1-5">1.5 المستخدمون والحسابات</a><br><a href="#t1-6">1.6 الإعدادات ولوحة التحكم</a><br><a href="#t1-7">1.7 أدوات الإدارة: lusrmgr.msc ومدير المهام</a><br><a href="#t1-8">1.8 الزاوية الأمنية: ويندوز في عمل المحلل</a><br><a href="#cmds-1">🧾 جدول أوامر الغرفة</a></td></tr>
+<tr><td align="right" style="text-align:right">2</td><td dir="ltr" align="left" style="text-align:left"><a href="#room-2">Windows Fundamentals Part 2</a></td><td align="right" style="text-align:right"><a href="#t2-1">2.1 تكوين النظام والإعدادات المتقدمة</a><br><a href="#t2-2">2.2 تغيير إعدادات UAC</a><br><a href="#t2-3">2.3 إدارة الحاسوب</a><br><a href="#t2-4">2.4 معلومات النظام</a><br><a href="#t2-5">2.5 مراقب الموارد</a><br><a href="#t2-6">2.6 موجه الأوامر</a><br><a href="#t2-7">2.7 محرر السجل</a><br><a href="#t2-8">2.8 الزاوية الأمنية: أين يترك المهاجم أثره</a><br><a href="#cmds-2">🧾 جدول أوامر الغرفة</a></td></tr>
 </tbody>
 </table>
 
@@ -304,5 +305,217 @@
 ## 🛡 نصيحة للمحلل الأمني
 
 لا تحكم على العملية باسمها وحده، بل بمكان ملفها: العمليات النظامية تعمل من <code dir="ltr">System32</code>. وراجع المستخدمين المحليين وأعضاء <code dir="ltr">Administrators</code> دوريًا، وتأكد من تفعيل UAC، وافحص الملفات المشبوهة بحثًا عن مجارٍ مخفية.
+
+<a id="room-2"></a>
+<table align="center" width="100%"><tr><td align="center" style="text-align:center">
+
+### 🚪 الغرفة 2: Windows Fundamentals Part 2 (أساسيات ويندوز: الجزء الثاني)
+
+</td></tr></table>
+
+تعرّفنا في هذه الغرفة على الأدوات الإدارية في ويندوز، ويُفتح معظمها من أداة واحدة هي تكوين النظام. نبدأ بتكوين النظام وإعداداته المتقدمة وتنبيهات UAC، ثم إدارة الحاسوب ومعلومات النظام ومراقب الموارد، وننتهي بموجه الأوامر وسجل ويندوز. والتطبيق على جهاز افتراضي يعمل بنظام Windows Server من الموقع.
+
+<h2 dir="ltr" align="left" style="text-align:left">📌 Concepts Covered</h2>
+
+### <a id="t2-1"></a>2.1 تكوين النظام والإعدادات المتقدمة
+
+<b>تكوين النظام (System Configuration)</b> أداة نفتحها بالأمر <code dir="ltr">msconfig</code>، وهدفها الأساسي تشخيص مشاكل إقلاع الجهاز، وليست أداة لإدارة برامج بدء التشغيل. وتتكون من خمسة تبويبات:
+
+<table dir="rtl" width="100%">
+<thead><tr><th align="center" style="text-align:center">التبويب</th><th align="center" style="text-align:center">وظيفته</th></tr></thead>
+<tbody>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">General</code></td><td align="center" style="text-align:center">نوع الإقلاع: <b>عادي (Normal)</b> يحمّل كل البرامج والخدمات، و<b>تشخيصي (Diagnostic)</b> يحمّل الأساسيات فقط، و<b>انتقائي (Selective)</b> نحدد فيه ما يُحمَّل</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Boot</code></td><td align="center" style="text-align:center">خيارات الإقلاع مثل الوضع الآمن (Safe Mode)</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Services</code></td><td align="center" style="text-align:center">كل الخدمات المثبتة مع حالتها واسم الشركة المصنّعة، ويمكن إخفاء خدمات مايكروسوفت لنرى ما أضافته برامج أخرى</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Startup</code></td><td align="center" style="text-align:center">لا فائدة تُذكر منه، فمايكروسوفت توجّه إلى تبويب <code dir="ltr">Startup</code> في مدير المهام</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Tools</code></td><td align="center" style="text-align:center">قائمة بأدوات النظام الإدارية، نشغّل الأداة بزر <code dir="ltr">Launch</code>، ويظهر أمرها كاملًا في خانة <code dir="ltr">Selected command</code></td></tr>
+</tbody></table>
+
+ومن <code dir="ltr">Tools</code> نفتح أدوات هذه الغرفة: <code dir="ltr">Change UAC Settings</code> و<code dir="ltr">Computer Management</code> و<code dir="ltr">System Information</code> و<code dir="ltr">Resource Monitor</code> و<code dir="ltr">Internet Protocol Configuration</code> و<code dir="ltr">Registry Editor</code>، إضافة إلى <code dir="ltr">About Windows</code> الذي يعرض إصدار ويندوز وبيانات ترخيصه، و<code dir="ltr">System Properties</code> و<code dir="ltr">Windows Troubleshooting</code> وغيرها.
+
+أما <b>إعدادات النظام المتقدمة (Advanced System Settings)</b> فتفتح نافذة <b>System Properties</b> بالأمر <code dir="ltr">sysdm.cpl</code>، وفيها خمسة تبويبات: <code dir="ltr">Computer Name</code> لاسم الجهاز، و<code dir="ltr">Hardware</code> للأجهزة، و<code dir="ltr">Advanced</code> وهو الأهم، و<code dir="ltr">System Protection</code> لنقاط الاستعادة، و<code dir="ltr">Remote</code> لإعدادات الاتصال عن بُعد.
+
+وفي <code dir="ltr">Advanced</code> ثلاثة أقسام لكل منها زر <code dir="ltr">Settings</code>. فـ<b>Performance</b> يضبط الأداء، وله ثلاثة تبويبات: المؤثرات البصرية (Visual Effects)، وخيارات متقدمة للمعالج والذاكرة الافتراضية (Advanced)، ومنع تنفيذ البيانات (DEP). و<b>User Profiles</b> يعرض ملفات تعريف المستخدمين على الجهاز. و<b>Startup and Recovery</b> يحدد النظام الافتراضي عند الإقلاع، وما يفعله ويندوز عند تعطله، كتسجيل حدث في السجل وإعادة التشغيل تلقائيًا وحفظ <b>ملف تفريغ الأعطال (Crash Dump)</b>.
+
+وملف التفريغ نسخة من الذاكرة لحظة الانهيار يحلل بها المختص سبب الانهيار، وله أنواع: <code dir="ltr">Small memory dump</code> أصغرها ويحفظ معلومات أساسية فقط، و<code dir="ltr">Kernel memory dump</code> يحفظ ذاكرة النواة، و<code dir="ltr">Complete memory dump</code> يحفظ كل الذاكرة الفعلية، و<code dir="ltr">Automatic memory dump</code> مثل ذاكرة النواة لكن يدير النظام فيه حجم ملف التبديل بنفسه، و<code dir="ltr">Active memory dump</code> مثل الكامل مع حذف الصفحات غير المفيدة للتحليل.
+
+ومن <code dir="ltr">System Protection</code> ننشئ <b>نقاط استعادة (Restore Points)</b> نعيد بها النظام إلى حالة سابقة عند حدوث مشكلة. وزر <code dir="ltr">Environment Variables</code> في تبويب <code dir="ltr">Advanced</code> يفتح متغيرات البيئة التي ذكرناها في الغرفة السابقة.
+
+### <a id="t2-2"></a>2.2 تغيير إعدادات UAC
+
+<b>التحكم في حساب المستخدم (UAC - User Account Control)</b> ميزة أمان في ويندوز تمنع أي برنامج من تنفيذ إجراء يحتاج صلاحيات مسؤول (Administrator) إلا بعد موافقة صريحة. والفكرة أن التغييرات الخطيرة، كتثبيت برنامج أو تعديل إعدادات النظام أو كتابة ملفات في مجلدات محمية، لا تحدث بصمت، فيظهر مربع يسأل: هل تسمح لهذا البرنامج بإجراء تغييرات على جهازك؟
+
+والمهم أن UAC يعمل حتى لو كان الحساب الذي سجّلنا به مسؤولًا. فالبرامج التي نشغّلها تعمل افتراضيًا بصلاحيات مستخدم عادي، ولا ترتفع صلاحياتها إلى صلاحيات المسؤول إلا إذا وافقنا. أما المستخدم العادي فيطلب منه UAC كلمة مرور حساب مسؤول بدل الضغط على زر الموافقة فقط. وتُعرف الأيقونة الصغيرة بدرع أزرق وأصفر بجوار الأوامر التي تحتاج هذه الموافقة.
+
+ولهذا قيمة أمنية كبيرة: فلو فتح المستخدم ملفًا ضارًا، لا يستطيع الملف تعديل النظام أو تثبيت نفسه بصلاحيات عالية دون أن يظهر مربع الموافقة وننتبه له. وهو ما قصدناه بأن UAC يحمي من البرامج الضارة التي تحاول رفع صلاحياتها دون علم المستخدم.
+
+<b>إعدادات UAC (Change User Account Control settings)</b> هي أداة نضبط بها <b>مستوى التنبيه</b>، أي متى يظهر المربع. نفتحها من <code dir="ltr">Tools</code> في <code dir="ltr">msconfig</code> عبر <code dir="ltr">Change UAC Settings</code>، أو بالبحث عن <code dir="ltr">UAC</code> في قائمة ابدأ. وتظهر نافذة فيها مؤشر ننزلق به بين أربعة مستويات، من الأعلى أمانًا إلى الأقل، ويظهر بجانب كل مستوى وصف له. وتغيير المستوى يتطلب صلاحيات مسؤول، ويطلب موافقة UAC نفسه.
+
+<table dir="rtl" width="100%">
+<thead><tr><th align="center" style="text-align:center">المستوى</th><th align="center" style="text-align:center">متى يظهر التنبيه</th><th align="center" style="text-align:center">الحماية</th></tr></thead>
+<tbody>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Always notify</code></td><td align="center" style="text-align:center">عند أي تثبيت أو تغيير من تطبيق، وعند تغييرنا إعدادات ويندوز</td><td align="center" style="text-align:center">الأعلى</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Default</code></td><td align="center" style="text-align:center">عند محاولة البرامج تغيير الجهاز فقط، مع تعتيم الشاشة (المستوى الافتراضي)</td><td align="center" style="text-align:center">عالية</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Notify without dimming</code></td><td align="center" style="text-align:center">مثل السابق لكن دون تعتيم الشاشة</td><td align="center" style="text-align:center">أقل</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Never notify</code></td><td align="center" style="text-align:center">لا ينبَّه أبدًا</td><td align="center" style="text-align:center">معدومة</td></tr>
+</tbody></table>
+
+وتعتيم الشاشة (Secure Desktop) ليس تفصيلًا شكليًا، فهو يعرض مربع الموافقة في بيئة معزولة لا تستطيع البرامج العادية التلاعب بها أو الضغط على زر الموافقة نيابة عن المستخدم، ولذلك فالمستوى الثالث أضعف رغم أن التنبيهات فيه متطابقة.
+
+ولا ننزل بالمستوى إلى <code dir="ltr">Never notify</code> إلا لسبب واضح، فهو يُلغي عمليًا الحماية، وكل برنامج يعمل بصلاحيات المسؤول فورًا. وفي التحقيق الأمني، وجود UAC مُعطَّلًا على جهاز علامة تستحق التوقف عندها، فقد يكون أحدهم عطّله ليسهّل تشغيل برامج ضارة بصلاحيات عالية.
+
+### <a id="t2-3"></a>2.3 إدارة الحاسوب
+
+<b>إدارة الحاسوب (Computer Management)</b> نفتحها بالأمر <code dir="ltr">compmgmt.msc</code>، وهي لوحة واحدة تجمع أدوات إدارية كثيرة في ثلاثة أقسام نمر عليها بالترتيب:
+
+<table dir="rtl" width="100%">
+<thead><tr><th align="center" style="text-align:center">القسم</th><th align="center" style="text-align:center">أبرز أدواته</th></tr></thead>
+<tbody>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">System Tools</code></td><td align="center" style="text-align:center">Task Scheduler، Event Viewer، Shared Folders، Local Users and Groups، Performance، Device Manager</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Storage</code></td><td align="center" style="text-align:center">Windows Server Backup، Disk Management</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Services and Applications</code></td><td align="center" style="text-align:center">Services، WMI Control</td></tr>
+</tbody></table>
+
+ففي <b>مجدول المهام (Task Scheduler)</b> ننشئ مهام تعمل تلقائيًا في وقت محدد، أو عند تسجيل الدخول أو الخروج، أو بشكل دوري، وندير ما أُنشئ سابقًا. وتعرض <code dir="ltr">Task Scheduler Library</code> المهام الموجودة وحالة كل منها ووقت تشغيلها القادم وآخر مرة عملت فيها. وعند اختيار مهمة نقرأ تفاصيلها من تبويباتها: <code dir="ltr">General</code> للمعلومات العامة، و<code dir="ltr">Triggers</code> لتوقيت التشغيل، و<code dir="ltr">Actions</code> لما تنفذه المهمة، و<code dir="ltr">Conditions</code> و<code dir="ltr">Settings</code> لشروط التنفيذ، و<code dir="ltr">History</code> لسجل التشغيل.
+
+<p align="center">
+  <img src="images/windows-task-scheduler-library.png" width="800" alt="مكتبة مجدول المهام"><br>
+  <sub>مكتبة المهام المجدولة وتبويب Actions لمهمة محددة</sub>
+</p>
+
+و<b>عارض الأحداث (Event Viewer)</b> يعرض سجلات الأحداث، وهي مسار تدقيق يسجل ما يحدث على الجهاز، ويفيد في تشخيص الأعطال والتحقيق في النشاط المشبوه. وتنقسم نافذته إلى شجرة السجلات، ثم جزء الملخص، ثم جزء الإجراءات (Actions). وتحت <code dir="ltr">Windows Logs</code> ثلاثة سجلات قياسية إضافة إلى سجلات مخصصة تنشئها بعض التطبيقات:
+
+<p align="center">
+  <img src="images/windows-event-viewer-standard-logs.png" width="760" alt="السجلات القياسية في Event Viewer"><br>
+  <sub>السجلات القياسية في Event Viewer</sub>
+</p>
+
+فسجل <code dir="ltr">Application</code> يحفظ أحداث البرامج ويقرر مطوّر كل برنامج ما يُسجَّل فيه. وسجل <code dir="ltr">System</code> يحفظ أحداث مكونات النظام، مثل فشل تحميل برنامج تشغيل عند الإقلاع. أما سجل <code dir="ltr">Security</code> فيحفظ محاولات تسجيل الدخول الناجحة والفاشلة واستخدام الموارد مثل إنشاء الملفات وحذفها، ولا يسجّل ذلك إلا بعد أن يفعّل المسؤول <b>التدقيق (Auditing)</b>. ولكل حدث نوع من خمسة أنواع:
+
+<p align="center">
+  <img src="images/windows-event-types-table.png" width="760" alt="أنواع الأحداث"><br>
+  <sub>أنواع الأحداث الخمسة</sub>
+</p>
+
+فـ<code dir="ltr">Error</code> للمشاكل الكبيرة مثل فقدان البيانات، و<code dir="ltr">Warning</code> لما ينبئ بمشكلة محتملة مثل قلة مساحة القرص، و<code dir="ltr">Information</code> لعملية ناجحة لبرنامج أو خدمة، و<code dir="ltr">Success Audit</code> لمحاولة وصول ناجحة، و<code dir="ltr">Failure Audit</code> لمحاولة وصول فاشلة، والأخيران يخصان سجل <code dir="ltr">Security</code>. ولكل حدث رقم يسمى <b>Event ID</b> نبحث به عن الحدث المطلوب.
+
+وفي <b>المجلدات المشتركة (Shared Folders)</b> ثلاثة أجزاء: <code dir="ltr">Shares</code> للمجلدات المشتركة على الشبكة، و<code dir="ltr">Sessions</code> للمستخدمين المتصلين حاليًا، و<code dir="ltr">Open Files</code> للملفات التي يفتحونها. وتظهر مع المشاركات التي ينشئها المستخدمون <b>مشاركات إدارية افتراضية</b> مثل <code dir="ltr">C&#36;</code> و<code dir="ltr">ADMIN&#36;</code> و<code dir="ltr">IPC&#36;</code>، وأسماء المشاركات المخفية تنتهي بالرمز <code dir="ltr">&#36;</code>. وأداة <code dir="ltr">Local Users and Groups</code> هي <code dir="ltr">lusrmgr.msc</code> التي رأيناها في الغرفة السابقة.
+
+وفي <b>Performance</b> أداة <b>Performance Monitor</b> (<code dir="ltr">perfmon</code>) لعرض بيانات الأداء لحظة بلحظة أو من ملفات سجل، على الجهاز المحلي أو عن بعد. و<b>Device Manager</b> يعرض عتاد الجهاز ويضبطه، ومنه نعطّل جهازًا أو نحدّث برنامج تشغيله.
+
+وفي <b>Storage</b> نجد <code dir="ltr">Disk Management</code> لتجهيز الأقراص الجديدة وتوسيع الأقسام (Partitions) وتصغيرها وتغيير حروف الأقراص، و<code dir="ltr">Windows Server Backup</code> للنسخ الاحتياطي في إصدارات الخوادم. وفي <b>Services and Applications</b> نجد <code dir="ltr">Services</code> لإدارة الخدمات وعرض خصائصها بتفصيل أكبر من تشغيلها وإيقافها، و<code dir="ltr">WMI Control</code> لضبط خدمة <b>WMI (Windows Management Instrumentation)</b> التي تتيح الإدارة عن بعد وكتابة السكربتات، وقد حلّ PowerShell محل أداة WMIC القديمة.
+
+ولفتح أي أداة مباشرة من مربع Run نكتب أمرها: <code dir="ltr">taskschd.msc</code> لمجدول المهام، و<code dir="ltr">eventvwr.msc</code> لعارض الأحداث، و<code dir="ltr">fsmgmt.msc</code> للمجلدات المشتركة، و<code dir="ltr">perfmon</code> لمراقب الأداء، و<code dir="ltr">devmgmt.msc</code> لمدير الأجهزة، و<code dir="ltr">diskmgmt.msc</code> للأقراص، و<code dir="ltr">services.msc</code> للخدمات.
+
+### <a id="t2-4"></a>2.4 معلومات النظام
+
+<b>معلومات النظام (System Information)</b> نفتحها بالأمر <code dir="ltr">msinfo32</code>، وتجمع في مكان واحد تفاصيل العتاد ومكونات النظام والبرامج لأغراض التشخيص. وتنقسم إلى أربعة أقسام:
+
+<table dir="rtl" width="100%">
+<thead><tr><th align="center" style="text-align:center">القسم</th><th align="center" style="text-align:center">محتواه</th></tr></thead>
+<tbody>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">System Summary</code></td><td align="center" style="text-align:center">ملخص عام: اسم الجهاز ونظام التشغيل وإصداره والمعالج والذاكرة وإصدار BIOS</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Hardware Resources</code></td><td align="center" style="text-align:center">تفاصيل منخفضة المستوى موجهة للمتقدمين</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Components</code></td><td align="center" style="text-align:center">تفاصيل الأجهزة المثبتة كالشاشة والشبكة والتخزين</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Software Environment</code></td><td align="center" style="text-align:center">البرامج المثبتة والمضمّنة في النظام: برامج التشغيل والمهام الجارية والخدمات وبرامج بدء التشغيل والاتصالات الشبكية</td></tr>
+</tbody></table>
+
+ومن <code dir="ltr">Software Environment</code> نصل إلى <b>متغيرات البيئة (Environment Variables)</b>، وهي قيم تحفظ إعدادات النظام والبرامج مثل مسار مجلد تثبيت ويندوز. ونراها أيضًا من زر <code dir="ltr">Environment Variables</code> في الإعدادات المتقدمة.
+
+### <a id="t2-5"></a>2.5 مراقب الموارد
+
+<b>مراقب الموارد (Resource Monitor)</b> نفتحه بالأمر <code dir="ltr">resmon</code> أو من تبويب <code dir="ltr">Performance</code> في مدير المهام، ويعرض استهلاك الموارد لحظة بلحظة بتفصيل أكبر من مدير المهام: استهلاك كل عملية على حدة، والاستهلاك الكلي للجهاز. وتعرض شاشته الرئيسية <code dir="ltr">Overview</code> أربعة أقسام، ولكل قسم تبويب مستقل بتفاصيل أكثر:
+
+<table dir="rtl" width="100%">
+<thead><tr><th align="center" style="text-align:center">القسم</th><th align="center" style="text-align:center">يراقب</th></tr></thead>
+<tbody>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">CPU</code></td><td align="center" style="text-align:center">المعالج والعمليات التي تستهلكه</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Memory</code></td><td align="center" style="text-align:center">الذاكرة العشوائية واستخدامها</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Disk</code></td><td align="center" style="text-align:center">القراءة والكتابة على الأقراص</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Network</code></td><td align="center" style="text-align:center">الاتصالات واستهلاك الشبكة لكل عملية</td></tr>
+</tbody></table>
+
+ومن إمكاناته أن نقصر العرض على عملية واحدة، ونرى الملفات والمكتبات التي تفتحها (Handles و Modules)، ونشغّل الخدمات ونوقفها، ونكتشف الملفات المقفلة والعمليات المتعطلة (Deadlock).
+
+<h2 dir="ltr" align="left" style="text-align:left">🛠 Commands & Hands-on</h2>
+
+### <a id="t2-6"></a>2.6 موجه الأوامر
+
+<b>موجه الأوامر (Command Prompt)</b> يشبه الـ Terminal في لينكس، نفتحه بكتابة <code dir="ltr">cmd</code> في مربع Run أو في البحث، أو من <code dir="ltr">Tools</code> في <code dir="ltr">msconfig</code> عبر <code dir="ltr">Internet Protocol Configuration</code> الذي يشغّل <code dir="ltr">ipconfig</code> داخله. وأهميته أنه ينفذ ما نفعله بالواجهة بأوامر أسرع، ويعمل على الخوادم التي لا واجهة لها. وأهم أوامره:
+
+<table dir="rtl" width="100%">
+<thead><tr><th align="center" style="text-align:center">الأمر</th><th align="center" style="text-align:center">وظيفته</th><th align="center" style="text-align:center">ما يقابله في لينكس</th></tr></thead>
+<tbody>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">cls</code></td><td align="center" style="text-align:center">مسح الشاشة</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">clear</code></td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">hostname</code></td><td align="center" style="text-align:center">عرض اسم الجهاز</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">hostname</code></td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">whoami</code></td><td align="center" style="text-align:center">عرض المستخدم الحالي</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">whoami</code></td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">dir</code></td><td align="center" style="text-align:center">عرض محتويات المجلد</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">ls</code></td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">cd &lt;path&gt;</code></td><td align="center" style="text-align:center">الانتقال إلى مجلد</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">cd</code></td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">type &lt;file&gt;</code></td><td align="center" style="text-align:center">عرض محتوى ملف</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">cat</code></td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">ipconfig</code></td><td align="center" style="text-align:center">عرض إعدادات عناوين الشبكة</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">ip addr</code></td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">netstat</code></td><td align="center" style="text-align:center">عرض إحصائيات البروتوكولات والاتصالات الحالية</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">ss</code></td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">net</code></td><td align="center" style="text-align:center">إدارة موارد الشبكة والمستخدمين والمجموعات والمشاركات</td><td dir="ltr" align="center" style="text-align:center">—</td></tr>
+</tbody></table>
+
+وبعض الأوامر لها خيارات تغيّر ما تعرضه: فـ<code dir="ltr">ipconfig /all</code> يعرض التفاصيل الكاملة للشبكة مثل خوادم DNS وعناوين MAC وحالة DHCP، و<code dir="ltr">netstat -ano</code> يعرض كل الاتصالات والمنافذ المفتوحة بالأرقام مع رقم العملية (PID) التي تملك كل اتصال. ولمعرفة خيارات أي أمر نكتب بعده <code dir="ltr">/?</code>، إلا أمر <code dir="ltr">net</code> فمساعدته بصيغة <code dir="ltr">net help &lt;subcommand&gt;</code>.
+
+### <a id="t2-7"></a>2.7 محرر السجل
+
+<b>سجل ويندوز (Windows Registry)</b> قاعدة بيانات هرمية مركزية يحفظ فيها النظام والبرامج إعداداتها: ملفات تعريف المستخدمين، والبرامج المثبتة وارتباطات أنواع الملفات بها، وإعدادات المجلدات والأيقونات، وقائمة العتاد، واستخدام المنافذ. وأداة عرضه وتعديله هي <b>Registry Editor</b> نفتحها بالأمر <code dir="ltr">regedit</code> أو من <code dir="ltr">Tools</code> في <code dir="ltr">msconfig</code>. وتتشكل بياناته من <b>مفاتيح (Keys)</b> تشبه المجلدات، وبداخلها <b>قيم (Values)</b>، وتتفرع من خمسة فروع رئيسية:
+
+<ul dir="rtl"><li><code dir="ltr">HKEY_CLASSES_ROOT</code> يحفظ ارتباطات أنواع الملفات بالبرامج التي تفتحها.</li><li><code dir="ltr">HKEY_CURRENT_USER</code> يحفظ إعدادات المستخدم الذي سجّل الدخول حاليًا.</li><li><code dir="ltr">HKEY_LOCAL_MACHINE</code> يحفظ إعدادات الجهاز وتسري على كل المستخدمين.</li><li><code dir="ltr">HKEY_USERS</code> يحفظ إعدادات كل ملفات تعريف المستخدمين.</li><li><code dir="ltr">HKEY_CURRENT_CONFIG</code> يحفظ إعدادات ملف تعريف العتاد الحالي.</li></ul>
+
+وتعديل السجل بشكل خاطئ قد يعطّل النظام، لذلك نأخذ نسخة احتياطية من المفتاح قبل تعديله ولا نغيّر قيمة لا نعرف أثرها.
+
+### <a id="t2-8"></a>2.8 الزاوية الأمنية: أين يترك المهاجم أثره
+
+أدوات هذه الغرفة هي ما يستخدمه المحلل لتتبع ما حدث على جهاز ويندوز. ونبدأ بسجلات الأحداث لنعرف ما حدث، ثم نفحص أماكن التشغيل التلقائي لنعرف كيف يبقى المهاجم، ثم الاتصالات والمشاركات.
+
+ففي سجل <code dir="ltr">Security</code> نبحث بأرقام الأحداث: <code dir="ltr">4624</code> تسجيل دخول ناجح، و<code dir="ltr">4625</code> تسجيل دخول فاشل، و<code dir="ltr">4720</code> إنشاء حساب مستخدم، و<code dir="ltr">4732</code> إضافة عضو إلى مجموعة محلية، و<code dir="ltr">1102</code> مسح سجل الأمان. وفي سجل <code dir="ltr">System</code> يدل الحدث <code dir="ltr">7045</code> على تثبيت خدمة جديدة. وكثرة <code dir="ltr">4625</code> من مصدر واحد تدل على تخمين كلمات المرور، ووجود <code dir="ltr">1102</code> يعني أن أحدًا حاول إخفاء أثره.
+
+ولكي يبقى المهاجم بعد إعادة التشغيل يستخدم عادة أحد أربعة أماكن: مفاتيح <code dir="ltr">Run</code> في السجل تحت المسار <code dir="ltr">Software\Microsoft\Windows\CurrentVersion\Run</code> في <code dir="ltr">HKCU</code> و<code dir="ltr">HKLM</code>، أو مجلد بدء التشغيل الذي نفتحه بالأمر <code dir="ltr">shell:startup</code>، أو مهمة مجدولة تعمل عند الإقلاع، أو خدمة جديدة. ولذلك نفحصها كلها ولا نكتفي بواحد.
+
+ونراجع كذلك المشاركات، فالمشاركة المخفية غير الافتراضية مشبوهة، ونطابق الاتصالات المفتوحة برقم العملية لنعرف من يملكها. ونحمي ملفات التفريغ لأنها تحتوي ذاكرة النظام وقد تتضمن بيانات حساسة. ومن أوامر الفحص:
+
+<table dir="rtl" width="100%">
+<thead><tr><th align="center" style="text-align:center">سؤال المحلل</th><th align="center" style="text-align:center">الأمر</th></tr></thead>
+<tbody>
+<tr><td align="center" style="text-align:center">ما الاتصالات المفتوحة وأي عملية تملكها؟</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">netstat -ano</code></td></tr>
+<tr><td align="center" style="text-align:center">ما اسم العملية صاحبة هذا الرقم؟</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">tasklist | findstr &lt;PID&gt;</code></td></tr>
+<tr><td align="center" style="text-align:center">ما المهام المجدولة؟</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">schtasks /query</code></td></tr>
+<tr><td align="center" style="text-align:center">ما برامج التشغيل التلقائي للمستخدم؟</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">reg query HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code></td></tr>
+<tr><td align="center" style="text-align:center">ما المشاركات على الجهاز؟</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">net share</code></td></tr>
+<tr><td align="center" style="text-align:center">ما آخر أحداث سجل الأمان؟</td><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Get-WinEvent -LogName Security -MaxEvents 20</code></td></tr>
+</tbody></table>
+
+ونتأكد من أي مسار قبل لصقه في مربع Run أو شريط العنوان، لأن الخطأ فيه يوجهنا إلى مكان غير مقصود.
+
+## <a id="cmds-2"></a>🧾 جدول أوامر الغرفة
+
+<table dir="rtl" width="100%">
+<thead><tr><th align="right" style="text-align:right">الأمر</th><th align="right" style="text-align:right">وظيفته</th></tr></thead>
+<tbody>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>msconfig / sysdm.cpl</code></td><td align="right" style="text-align:right">فتح تكوين النظام وإعداداته المتقدمة</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>compmgmt.msc</code></td><td align="right" style="text-align:right">فتح إدارة الحاسوب</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>taskschd.msc / eventvwr.msc / fsmgmt.msc</code></td><td align="right" style="text-align:right">فتح مجدول المهام وعارض الأحداث والمجلدات المشتركة</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>diskmgmt.msc / devmgmt.msc / services.msc / perfmon</code></td><td align="right" style="text-align:right">فتح إدارة الأقراص والأجهزة والخدمات ومراقب الأداء</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>msinfo32 / resmon</code></td><td align="right" style="text-align:right">فتح معلومات النظام ومراقب الموارد</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>cmd</code></td><td align="right" style="text-align:right">فتح موجه الأوامر</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>cls / hostname / whoami</code></td><td align="right" style="text-align:right">مسح الشاشة، واسم الجهاز، والمستخدم الحالي</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>dir / cd / type</code></td><td align="right" style="text-align:right">عرض مجلد، والانتقال، وعرض ملف</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>ipconfig /all</code></td><td align="right" style="text-align:right">عرض إعدادات الشبكة بالتفصيل</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>netstat -ano</code></td><td align="right" style="text-align:right">عرض الاتصالات والمنافذ مع رقم العملية</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>&lt;command&gt; /?</code></td><td align="right" style="text-align:right">عرض مساعدة أي أمر</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>regedit</code></td><td align="right" style="text-align:right">فتح محرر السجل</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>shell:startup</code></td><td align="right" style="text-align:right">فتح مجلد بدء التشغيل للمستخدم الحالي</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>schtasks /query</code></td><td align="right" style="text-align:right">عرض المهام المجدولة</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>reg query</code></td><td align="right" style="text-align:right">عرض قيم مفتاح في السجل</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>net share</code></td><td align="right" style="text-align:right">عرض المشاركات</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>Get-WinEvent</code></td><td align="right" style="text-align:right">قراءة سجلات الأحداث في PowerShell</td></tr>
+</tbody></table>
+
+## 🛡 نصيحة للمحلل الأمني
+
+افحص أماكن التشغيل التلقائي كلها وليس واحدًا فقط: مفاتيح <code dir="ltr">Run</code> ومجلد <code dir="ltr">Startup</code> والمهام المجدولة والخدمات، فالمهاجم قد يستخدم أيًا منها. وراقب المشاركات المخفية والاتصالات غير المألوفة، وانظر في سجل <code dir="ltr">Security</code> قبل أي استنتاج، وانتبه إلى حدث مسح السجلات.
 
 </div>
