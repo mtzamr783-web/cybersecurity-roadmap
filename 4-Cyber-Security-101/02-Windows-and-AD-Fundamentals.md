@@ -11,6 +11,7 @@
 <tr><td align="right" style="text-align:right">—</td><td align="right" style="text-align:right"><a href="#module-intro">مقدمة الوحدة</a></td><td align="right" style="text-align:right">تعريف ويندوز وما تغطيه الوحدة</td></tr>
 <tr><td align="right" style="text-align:right">1</td><td dir="ltr" align="left" style="text-align:left"><a href="#room-1">Windows Fundamentals Part 1</a></td><td align="right" style="text-align:right"><a href="#t1-1">1.1 ما هو ويندوز وإصداراته</a><br><a href="#t1-2">1.2 سطح المكتب وواجهة المستخدم الرسومية</a><br><a href="#t1-3">1.3 نظام الملفات NTFS</a><br><a href="#t1-4">1.4 مجلدات النظام ومتغيرات البيئة</a><br><a href="#t1-5">1.5 المستخدمون والحسابات</a><br><a href="#t1-6">1.6 الإعدادات ولوحة التحكم</a><br><a href="#t1-7">1.7 أدوات الإدارة: lusrmgr.msc ومدير المهام</a><br><a href="#t1-8">1.8 الزاوية الأمنية: ويندوز في عمل المحلل</a><br><a href="#cmds-1">🧾 جدول أوامر الغرفة</a></td></tr>
 <tr><td align="right" style="text-align:right">2</td><td dir="ltr" align="left" style="text-align:left"><a href="#room-2">Windows Fundamentals Part 2</a></td><td align="right" style="text-align:right"><a href="#t2-1">2.1 تكوين النظام والإعدادات المتقدمة</a><br><a href="#t2-2">2.2 تغيير إعدادات UAC</a><br><a href="#t2-3">2.3 إدارة الحاسوب</a><br><a href="#t2-4">2.4 معلومات النظام</a><br><a href="#t2-5">2.5 مراقب الموارد</a><br><a href="#t2-6">2.6 موجه الأوامر</a><br><a href="#t2-7">2.7 محرر السجل</a><br><a href="#t2-8">2.8 الزاوية الأمنية: أين يترك المهاجم أثره</a><br><a href="#cmds-2">🧾 جدول أوامر الغرفة</a></td></tr>
+<tr><td align="right" style="text-align:right">3</td><td dir="ltr" align="left" style="text-align:left"><a href="#room-3">Windows Fundamentals Part 3</a></td><td align="right" style="text-align:right"><a href="#t3-1">3.1 تحديثات ويندوز</a><br><a href="#t3-2">3.2 أمان ويندوز (Windows Security)</a><br><a href="#t3-3">3.3 الحماية من الفيروسات والتهديدات</a><br><a href="#t3-4">3.4 جدار الحماية وحماية الشبكة</a><br><a href="#t3-5">3.5 التحكم في التطبيق والمتصفح</a><br><a href="#t3-6">3.6 أمان الجهاز</a><br><a href="#t3-7">3.7 تشفير الأقراص BitLocker</a><br><a href="#t3-8">3.8 خدمة النسخ الظلي (Volume Shadow Copy)</a><br><a href="#t3-9">3.9 الزاوية الأمنية: الاستغلال بأدوات ويندوز نفسها</a><br><a href="#cmds-3">🧾 جدول أوامر الغرفة</a></td></tr>
 </tbody>
 </table>
 
@@ -319,6 +320,8 @@
 
 ### <a id="t2-1"></a>2.1 تكوين النظام والإعدادات المتقدمة
 
+<table align="center"><tr><td align="center" style="text-align:center">🧩 <b>التاسك 2:</b> <span dir="ltr">System Configuration and Advanced System Settings</span> (تكوين النظام والإعدادات المتقدمة)</td></tr></table>
+
 <b>تكوين النظام (System Configuration)</b> أداة نفتحها بالأمر <code dir="ltr">msconfig</code>، وهدفها الأساسي تشخيص مشاكل إقلاع الجهاز، وليست أداة لإدارة برامج بدء التشغيل. وتتكون من خمسة تبويبات:
 
 <table dir="rtl" width="100%">
@@ -343,6 +346,8 @@
 
 ### <a id="t2-2"></a>2.2 تغيير إعدادات UAC
 
+<table align="center"><tr><td align="center" style="text-align:center">🧩 <b>التاسك 3:</b> <span dir="ltr">Change UAC Settings</span> (تغيير إعدادات UAC)</td></tr></table>
+
 <b>التحكم في حساب المستخدم (UAC - User Account Control)</b> ميزة أمان في ويندوز تمنع أي برنامج من تنفيذ إجراء يحتاج صلاحيات مسؤول (Administrator) إلا بعد موافقة صريحة. والفكرة أن التغييرات الخطيرة، كتثبيت برنامج أو تعديل إعدادات النظام أو كتابة ملفات في مجلدات محمية، لا تحدث بصمت، فيظهر مربع يسأل: هل تسمح لهذا البرنامج بإجراء تغييرات على جهازك؟
 
 والمهم أن UAC يعمل حتى لو كان الحساب الذي سجّلنا به مسؤولًا. فالبرامج التي نشغّلها تعمل افتراضيًا بصلاحيات مستخدم عادي، ولا ترتفع صلاحياتها إلى صلاحيات المسؤول إلا إذا وافقنا. أما المستخدم العادي فيطلب منه UAC كلمة مرور حساب مسؤول بدل الضغط على زر الموافقة فقط. وتُعرف الأيقونة الصغيرة بدرع أزرق وأصفر بجوار الأوامر التي تحتاج هذه الموافقة.
@@ -365,6 +370,8 @@
 ولا ننزل بالمستوى إلى <code dir="ltr">Never notify</code> إلا لسبب واضح، فهو يُلغي عمليًا الحماية، وكل برنامج يعمل بصلاحيات المسؤول فورًا. وفي التحقيق الأمني، وجود UAC مُعطَّلًا على جهاز علامة تستحق التوقف عندها، فقد يكون أحدهم عطّله ليسهّل تشغيل برامج ضارة بصلاحيات عالية.
 
 ### <a id="t2-3"></a>2.3 إدارة الحاسوب
+
+<table align="center"><tr><td align="center" style="text-align:center">🧩 <b>التاسك 4:</b> <span dir="ltr">Computer Management</span> (إدارة الحاسوب)</td></tr></table>
 
 <b>إدارة الحاسوب (Computer Management)</b> نفتحها بالأمر <code dir="ltr">compmgmt.msc</code>، وهي لوحة واحدة تجمع أدوات إدارية كثيرة في ثلاثة أقسام نمر عليها بالترتيب:
 
@@ -409,6 +416,8 @@
 
 ### <a id="t2-4"></a>2.4 معلومات النظام
 
+<table align="center"><tr><td align="center" style="text-align:center">🧩 <b>التاسك 5:</b> <span dir="ltr">System Information</span> (معلومات النظام)</td></tr></table>
+
 <b>معلومات النظام (System Information)</b> نفتحها بالأمر <code dir="ltr">msinfo32</code>، وتجمع في مكان واحد تفاصيل العتاد ومكونات النظام والبرامج لأغراض التشخيص. وتنقسم إلى أربعة أقسام:
 
 <table dir="rtl" width="100%">
@@ -423,6 +432,8 @@
 ومن <code dir="ltr">Software Environment</code> نصل إلى <b>متغيرات البيئة (Environment Variables)</b>، وهي قيم تحفظ إعدادات النظام والبرامج مثل مسار مجلد تثبيت ويندوز. ونراها أيضًا من زر <code dir="ltr">Environment Variables</code> في الإعدادات المتقدمة.
 
 ### <a id="t2-5"></a>2.5 مراقب الموارد
+
+<table align="center"><tr><td align="center" style="text-align:center">🧩 <b>التاسك 6:</b> <span dir="ltr">Resource Monitor</span> (مراقب الموارد)</td></tr></table>
 
 <b>مراقب الموارد (Resource Monitor)</b> نفتحه بالأمر <code dir="ltr">resmon</code> أو من تبويب <code dir="ltr">Performance</code> في مدير المهام، ويعرض استهلاك الموارد لحظة بلحظة بتفصيل أكبر من مدير المهام: استهلاك كل عملية على حدة، والاستهلاك الكلي للجهاز. وتعرض شاشته الرئيسية <code dir="ltr">Overview</code> أربعة أقسام، ولكل قسم تبويب مستقل بتفاصيل أكثر:
 
@@ -440,6 +451,8 @@
 <h2 dir="ltr" align="left" style="text-align:left">🛠 Commands & Hands-on</h2>
 
 ### <a id="t2-6"></a>2.6 موجه الأوامر
+
+<table align="center"><tr><td align="center" style="text-align:center">🧩 <b>التاسك 7:</b> <span dir="ltr">Command Prompt</span> (موجه الأوامر)</td></tr></table>
 
 <b>موجه الأوامر (Command Prompt)</b> يشبه الـ Terminal في لينكس، نفتحه بكتابة <code dir="ltr">cmd</code> في مربع Run أو في البحث، أو من <code dir="ltr">Tools</code> في <code dir="ltr">msconfig</code> عبر <code dir="ltr">Internet Protocol Configuration</code> الذي يشغّل <code dir="ltr">ipconfig</code> داخله. وأهميته أنه ينفذ ما نفعله بالواجهة بأوامر أسرع، ويعمل على الخوادم التي لا واجهة لها. وأهم أوامره:
 
@@ -460,6 +473,8 @@
 وبعض الأوامر لها خيارات تغيّر ما تعرضه: فـ<code dir="ltr">ipconfig /all</code> يعرض التفاصيل الكاملة للشبكة مثل خوادم DNS وعناوين MAC وحالة DHCP، و<code dir="ltr">netstat -ano</code> يعرض كل الاتصالات والمنافذ المفتوحة بالأرقام مع رقم العملية (PID) التي تملك كل اتصال. ولمعرفة خيارات أي أمر نكتب بعده <code dir="ltr">/?</code>، إلا أمر <code dir="ltr">net</code> فمساعدته بصيغة <code dir="ltr">net help &lt;subcommand&gt;</code>.
 
 ### <a id="t2-7"></a>2.7 محرر السجل
+
+<table align="center"><tr><td align="center" style="text-align:center">🧩 <b>التاسك 8:</b> <span dir="ltr">Registry Editor</span> (محرر السجل)</td></tr></table>
 
 <b>سجل ويندوز (Windows Registry)</b> قاعدة بيانات هرمية مركزية يحفظ فيها النظام والبرامج إعداداتها: ملفات تعريف المستخدمين، والبرامج المثبتة وارتباطات أنواع الملفات بها، وإعدادات المجلدات والأيقونات، وقائمة العتاد، واستخدام المنافذ. وأداة عرضه وتعديله هي <b>Registry Editor</b> نفتحها بالأمر <code dir="ltr">regedit</code> أو من <code dir="ltr">Tools</code> في <code dir="ltr">msconfig</code>. وتتشكل بياناته من <b>مفاتيح (Keys)</b> تشبه المجلدات، وبداخلها <b>قيم (Values)</b>، وتتفرع من خمسة فروع رئيسية:
 
@@ -517,5 +532,214 @@
 ## 🛡 نصيحة للمحلل الأمني
 
 افحص أماكن التشغيل التلقائي كلها وليس واحدًا فقط: مفاتيح <code dir="ltr">Run</code> ومجلد <code dir="ltr">Startup</code> والمهام المجدولة والخدمات، فالمهاجم قد يستخدم أيًا منها. وراقب المشاركات المخفية والاتصالات غير المألوفة، وانظر في سجل <code dir="ltr">Security</code> قبل أي استنتاج، وانتبه إلى حدث مسح السجلات.
+
+<a id="room-3"></a>
+<table align="center" width="100%"><tr><td align="center" style="text-align:center">
+
+### 🚪 الغرفة 3: Windows Fundamentals Part 3 (أساسيات ويندوز: الجزء الثالث)
+
+</td></tr></table>
+
+تعرّفنا في هذه الغرفة على ميزات الأمان المدمجة في ويندوز. نبدأ بتحديثات ويندوز، ثم أداة Windows Security بأقسامها: الحماية من الفيروسات وجدار الحماية والتحكم في التطبيقات والمتصفح وأمان الجهاز، ثم تشفير الأقراص BitLocker والنسخ الظلية (VSS)، وننتهي بتكتيك المهاجمين Living Off The Land. والتطبيق على جهاز افتراضي يعمل بنظام Windows Server من الموقع بعد الاتصال به بسطح المكتب البعيد (RDP) بحساب <code dir="ltr">Administrator</code>.
+
+<h2 dir="ltr" align="left" style="text-align:left">📌 Concepts Covered</h2>
+
+### <a id="t3-1"></a>3.1 تحديثات ويندوز
+
+<table align="center"><tr><td align="center" style="text-align:center">🧩 <b>التاسك 2:</b> <span dir="ltr">Windows Updates</span> (تحديثات ويندوز)</td></tr></table>
+
+<b>تحديثات ويندوز (Windows Update)</b> خدمة تنزّل إصلاحات الأخطاء وتحديثات الأمان وتثبّتها، وهي أبسط وأهم خط دفاع، لأن أغلب الاختراقات تستغل ثغرات معروفة صدر لها تحديث ولم يُثبَّت بعد. وتصدر مايكروسوفت تحديثاتها الدورية في <b>Patch Tuesday</b>، أي ثاني يوم ثلاثاء من كل شهر، وقد تُصدر تحديثات عاجلة خارج هذا الموعد عند ظهور ثغرة خطيرة تُستغل فعليًا.
+
+نصل إلى الخدمة من <code dir="ltr">Settings</code> ثم <code dir="ltr">Update &amp; Security</code>، أو من مربع Run بالأمر <code dir="ltr">control /name Microsoft.WindowsUpdate</code>. وتعرض الشاشة حالة التحديثات وسجل ما ثُبِّت وخيارات تأجيل التحديث وجدولة <b>إعادة التشغيل (Restart required)</b> التي تلزم لإتمام بعض التحديثات.
+
+وفي جهاز المختبر تظهر إعدادات التحديث <b>مُدارة (Managed)</b> ولا توجد تحديثات متاحة، لأن الجهاز معزول عن الإنترنت ولا يتصل بخوادم مايكروسوفت. ومن المراجع التي ذكرتها الغرفة: <b>Microsoft Security Update Guide</b> لمعرفة ثغرات كل تحديث، و<b>Windows Updates FAQ</b>.
+
+### <a id="t3-2"></a>3.2 أمان ويندوز (Windows Security)
+
+<table align="center"><tr><td align="center" style="text-align:center">🧩 <b>التاسك 3:</b> <span dir="ltr">Windows Security</span> (أمان ويندوز)</td></tr></table>
+
+<b>Windows Security</b> هي المركز الذي تُدار منه أدوات حماية الجهاز والبيانات في مكان واحد. نفتحها من <code dir="ltr">Settings</code> ثم <code dir="ltr">Update &amp; Security</code> ثم <code dir="ltr">Windows Security</code>، وزر <code dir="ltr">Open Windows Security</code>. وتعرض الصفحة الرئيسية مناطق الحماية، وركّزت الغرفة على أربع منها:
+
+<table dir="rtl" width="100%">
+<thead><tr><th align="center" style="text-align:center">منطقة الحماية</th><th align="center" style="text-align:center">ما تتولاه</th></tr></thead>
+<tbody>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Virus &amp; threat protection</code></td><td align="center" style="text-align:center">فحص الملفات وكشف الفيروسات والتهديدات والحماية من الفدية</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Firewall &amp; network protection</code></td><td align="center" style="text-align:center">التحكم في حركة البيانات الداخلة والخارجة من الشبكة</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">App &amp; browser control</code></td><td align="center" style="text-align:center">حماية من المواقع والتطبيقات والملفات الضارة</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Device security</code></td><td align="center" style="text-align:center">حماية عتاد الجهاز ونواة النظام</td></tr>
+</tbody></table>
+
+<p align="center">
+  <img src="images/windows-security-areas.svg" width="760" alt="مناطق الحماية"><br>
+  <sub>مناطق الحماية الأربع في Windows Security</sub>
+</p>
+
+وتوجد مناطق أخرى لا تدخل في الغرفة، مثل <code dir="ltr">Account protection</code> لحماية الحساب وتسجيل الدخول، و<code dir="ltr">Device performance &amp; health</code> لصحة الجهاز، و<code dir="ltr">Family options</code> للرقابة الأبوية.
+
+ويظهر بجانب كل منطقة <b>رمز حالة</b> بثلاثة ألوان نقرأ منها وضع الجهاز بنظرة واحدة:
+
+<table dir="rtl" width="100%">
+<thead><tr><th align="center" style="text-align:center">اللون</th><th align="center" style="text-align:center">المعنى</th></tr></thead>
+<tbody>
+<tr><td align="center" style="text-align:center">الأخضر (Green)</td><td align="center" style="text-align:center">الجهاز محمي ولا توجد إجراءات مطلوبة</td></tr>
+<tr><td align="center" style="text-align:center">الأصفر (Yellow)</td><td align="center" style="text-align:center">يوجد تنبيه أو توصية تحتاج مراجعة</td></tr>
+<tr><td align="center" style="text-align:center">الأحمر (Red)</td><td align="center" style="text-align:center">تحذير يحتاج تدخلًا فوريًا</td></tr>
+</tbody></table>
+
+وتختلف الواجهة شكليًا بين Windows Server 2019 وإصدارات Windows 10 Home وPro، لكن المناطق والوظائف نفسها.
+
+### <a id="t3-3"></a>3.3 الحماية من الفيروسات والتهديدات
+
+<table align="center"><tr><td align="center" style="text-align:center">🧩 <b>التاسك 4:</b> <span dir="ltr">Virus & threat protection</span> (الحماية من الفيروسات والتهديدات)</td></tr></table>
+
+منطقة <b>Virus &amp; threat protection</b> هي أول ما نراجعه، فهي تحمي الجهاز من الفيروسات وبقية البرمجيات الضارة. وتنقسم إلى قسمين رئيسيين: <code dir="ltr">Current threats</code> الذي يعرض التهديدات الحالية وخيارات الفحص وسجل التهديدات، و<code dir="ltr">Virus &amp; threat protection settings</code> الذي نضبط منه خصائص الحماية.
+
+ففي <code dir="ltr">Current threats</code> ثلاثة خيارات للفحص تختلف في الشمول والزمن:
+
+<table dir="rtl" width="100%">
+<thead><tr><th align="center" style="text-align:center">نوع الفحص</th><th align="center" style="text-align:center">ماذا يفحص</th></tr></thead>
+<tbody>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Quick scan</code></td><td align="center" style="text-align:center">الأماكن الأكثر عرضة للإصابة في النظام، وهو سريع</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Full scan</code></td><td align="center" style="text-align:center">كل الملفات والبرامج الجارية على القرص، ويستغرق وقتًا أطول</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Custom scan</code></td><td align="center" style="text-align:center">ملف أو مجلد نحدده بأنفسنا</td></tr>
+</tbody></table>
+
+ومن السجل نعرف ما حدث: <code dir="ltr">Last scan</code> يعرض نتيجة آخر فحص، و<code dir="ltr">Quarantined threats</code> التهديدات المعزولة التي لا يمكنها العمل، و<code dir="ltr">Allowed threats</code> التهديدات التي سمحنا بها يدويًا، وهي قائمة نراجعها بحذر لأن كل عنصر فيها استثناء من الحماية. ويمكن أيضًا فحص ملف بعينه بالزر الأيمن عليه واختيار <code dir="ltr">Scan with Microsoft Defender</code>.
+
+أما إعدادات الحماية (<code dir="ltr">Manage settings</code>) فهي:
+
+<table dir="rtl" width="100%">
+<thead><tr><th align="center" style="text-align:center">الإعداد</th><th align="center" style="text-align:center">وظيفته</th></tr></thead>
+<tbody>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Real-time protection</code></td><td align="center" style="text-align:center">يفحص الملفات والعمليات لحظة فتحها أو تشغيلها، ويجب إبقاؤه مفعّلًا</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Cloud-delivered protection</code></td><td align="center" style="text-align:center">يستعين بقاعدة مايكروسوفت السحابية لكشف التهديدات الجديدة بسرعة</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Automatic sample submission</code></td><td align="center" style="text-align:center">يرسل عينات الملفات المشبوهة إلى مايكروسوفت للتحليل</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Controlled folder access</code></td><td align="center" style="text-align:center">يمنع البرامج غير الموثوقة من تعديل مجلدات محددة، وهو أساس الحماية من الفدية</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Exclusions</code></td><td align="center" style="text-align:center">ملفات ومجلدات وعمليات يتجاهلها الفحص</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Notifications</code></td><td align="center" style="text-align:center">ضبط التنبيهات التي تصل إلينا</td></tr>
+</tbody></table>
+
+والحماية من برامج الفدية (<b>Ransomware protection</b>) تقوم على خاصية <code dir="ltr">Controlled folder access</code> مع الحماية اللحظية. ولتفعيلها نضغط <code dir="ltr">Manage controlled folder access</code> تحت <code dir="ltr">Controlled folder access</code>، ونحدد المجلدات المحمية والتطبيقات المسموح لها. وبجانب ذلك نحدّث التعريفات من <code dir="ltr">Virus &amp; threat protection updates</code> ثم <code dir="ltr">Check for updates</code> لتعرف الأداة أحدث التهديدات.
+
+وفي جهاز المختبر تكون <code dir="ltr">Real-time protection</code> <b>مُعطَّلة</b> لتقليل مشاكل الأداء، لأنه لا اتصال بالإنترنت ولا تهديدات فيه. أما على أجهزتنا الشخصية فيجب إبقاؤها مفعّلة، إلا إذا ثبّتنا بديلًا من طرف ثالث (3rd party product). وعند إضافة <code dir="ltr">Exclusions</code> أو السماح بتهديد في <code dir="ltr">Allowed threats</code> نكون حذرين جدًا، لأن استثناء مجلد كامل قد يجعله مخبأً مثاليًا للبرمجيات الضارة دون أن يفحصه أحد.
+
+### <a id="t3-4"></a>3.4 جدار الحماية وحماية الشبكة
+
+<table align="center"><tr><td align="center" style="text-align:center">🧩 <b>التاسك 5:</b> <span dir="ltr">Firewall & network protection</span> (جدار الحماية وحماية الشبكة)</td></tr></table>
+
+<b>جدار حماية ويندوز (Windows Defender Firewall)</b> يتحكم في حركة البيانات (Traffic) الداخلة إلى الجهاز والخارجة منه. وتشبيهه أنه حارس أمن عند بوابة الجهاز: ينظر إلى كل اتصال ويقرر السماح أو المنع بحسب قواعد محددة، وأهمها <b>المنافذ (Ports)</b> التي يستخدمها كل برنامج للتواصل. نفتحه من <code dir="ltr">Firewall &amp; network protection</code> في Windows Security.
+
+ولا يعامل الجدار كل الشبكات بنفس الدرجة، بل يضع لكل نوع <b>ملف تعريف (Profile)</b> بإعدادات منفصلة:
+
+<table dir="rtl" width="100%">
+<thead><tr><th align="center" style="text-align:center">الملف</th><th align="center" style="text-align:center">متى يُستخدم</th></tr></thead>
+<tbody>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Domain</code></td><td align="center" style="text-align:center">عند الاتصال بشبكة مؤسسة فيها نطاق (Domain)</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Private</code></td><td align="center" style="text-align:center">شبكة نثق بها مثل شبكة المنزل</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Public</code></td><td align="center" style="text-align:center">شبكة غير موثوقة مثل المقاهي والمطارات، وتكون الحماية فيها الأشد</td></tr>
+</tbody></table>
+
+ويظهر لكل شبكة رمز حالة خاص بها يبيّن إن كان الجدار مفعّلًا. وبعد اختيار ملف التعريف نجد خيارات التحكم الآتية:
+
+<ul dir="rtl"><li><b>تشغيل أو إيقاف الجدار (Turn on/off)</b> لهذا الملف، ولا نوقفه إلا لسبب واضح.</li><li><b>حظر كل الاتصالات الواردة (Block all incoming connections)</b> حتى للتطبيقات المسموحة، وهو مناسب للشبكات العامة.</li><li><b>السماح لتطبيق بالمرور (Allow an app through firewall)</b>، ويعرض زر <code dir="ltr">Details</code> معلومات عن التطبيق، ويمكن اختيار السماح له في شبكات <code dir="ltr">Private</code> أو <code dir="ltr">Public</code> أو كليهما.</li></ul>
+
+ولضبط أدق نفتح <b>الإعدادات المتقدمة (Advanced Settings)</b> بالأمر <code dir="ltr">WF.msc</code>، وتظهر فيها <b>قواعد الدخول (Inbound Rules)</b> و<b>قواعد الخروج (Outbound Rules)</b> و<b>قواعد الاتصال الآمن (Connection Security Rules)</b> وجزء المراقبة. ومرجع أفضل الممارسات هو توثيق مايكروسوفت للجدار.
+
+### <a id="t3-5"></a>3.5 التحكم في التطبيق والمتصفح
+
+<table align="center"><tr><td align="center" style="text-align:center">🧩 <b>التاسك 6:</b> <span dir="ltr">App & browser control</span> (التحكم في التطبيق والمتصفح)</td></tr></table>
+
+منطقة <b>App &amp; browser control</b> تحمي من التطبيقات والملفات والمواقع الضارة، وأداتها الرئيسية <b>Microsoft Defender SmartScreen</b>. وهي تحمي من مواقع التصيد (Phishing) ومن المواقع والتطبيقات المعروفة بأنها تنشر برمجيات خبيثة، وتفحص الملفات غير المعروفة التي تُحمَّل من الويب وتحذّر قبل تشغيلها.
+
+ولكل نوع من الحماية في SmartScreen ثلاث حالات:
+
+<table dir="rtl" width="100%">
+<thead><tr><th align="center" style="text-align:center">الحالة</th><th align="center" style="text-align:center">الأثر</th></tr></thead>
+<tbody>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Warn</code></td><td align="center" style="text-align:center">يعرض تحذيرًا ونقرر نحن المتابعة أو لا</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Block</code></td><td align="center" style="text-align:center">يمنع التشغيل أو الدخول تمامًا</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Off</code></td><td align="center" style="text-align:center">لا حماية ولا تحذير</td></tr>
+</tbody></table>
+
+ويتفرع منها فحص التطبيقات والملفات (<code dir="ltr">Check apps and files</code>) لما نحمله من الإنترنت، ويظهر أيضًا إعداد لفحص ما يفتحه المتصفح.
+
+وفي المنطقة نفسها <b>الحماية من الاستغلال (Exploit protection)</b>، وهي مدمجة في Windows 10 وWindows Server 2019، وتضيف تقنيات تصعّب على المهاجم استغلال ثغرة في برنامج ما حتى لو وُجدت. ولها إعدادات على مستوى النظام وإعدادات خاصة بكل برنامج. وتوصي الغرفة بإبقاء الإعدادات الافتراضية ما لم نكن متأكدين تمامًا مما نفعل، لأن تغييرها قد يعطّل برامج سليمة.
+
+### <a id="t3-6"></a>3.6 أمان الجهاز
+
+<table align="center"><tr><td align="center" style="text-align:center">🧩 <b>التاسك 7:</b> <span dir="ltr">Device security</span> (أمان الجهاز)</td></tr></table>
+
+منطقة <b>Device security</b> تتعلق بحماية العتاد ونواة النظام نفسها من أسفل. وأهم ما فيها:
+
+<ul dir="rtl"><li><b>عزل النواة (Core isolation)</b> يعزل عمليات النظام الحساسة عن بقية البرامج. وفيه <b>تكامل الذاكرة (Memory Integrity)</b> الذي يمنع حقن أكواد خبيثة في العمليات عالية الأمان.</li><li><b>معالج الأمان (Security processor)</b> ويعرض معلومات <b>TPM</b> وحالته.</li></ul>
+
+و<b>TPM (Trusted Platform Module)</b> شريحة تشفير مبنية في العتاد (Hardware-based) ومقاومة للعبث (Tamper-resistant)، تخزن مفاتيح التشفير وبيانات التحقق بعيدًا عن متناول البرمجيات، ولا يمكن لبرنامج عادي قراءتها. وتعتمد عليها ميزات أخرى مثل BitLocker كما سنرى. وتوصي الغرفة كذلك بإبقاء إعدادات هذه المنطقة افتراضية.
+
+### <a id="t3-7"></a>3.7 تشفير الأقراص BitLocker
+
+<table align="center"><tr><td align="center" style="text-align:center">🧩 <b>التاسك 8:</b> <span dir="ltr">BitLocker</span> (تشفير الأقراص)</td></tr></table>
+
+<b>BitLocker Drive Encryption</b> ميزة تشفّر القرص بالكامل، فتحمي البيانات إن فُقد الجهاز أو سُرق أو أُخرج من الخدمة بشكل غير سليم (Inappropriately decommissioned)، إذ لا يستطيع من يسحب القرص ويضعه في جهاز آخر قراءة ما عليه دون المفتاح.
+
+ويتكامل BitLocker مع <b>TPM</b> (إصدار 1.2 أو أحدث)، فتتحقق الشريحة من أن النظام لم يُعبث به أثناء وضع عدم الاتصال (Offline) قبل أن تفتح مفتاح القرص. ويمكن في الأجهزة التي بلا TPM استخدام بديل مثل كلمة مرور أو USB بعد ضبط سياسة معينة. ومن المهم حفظ <b>مفتاح الاسترداد (Recovery key)</b> في مكان آمن خارج الجهاز، لأن فقدانه مع تعذر فتح القرص يعني فقدان البيانات.
+
+وميزة BitLocker <b>غير متوفرة</b> في جهاز المختبر، فالمطلوب فهمها نظريًا.
+
+### <a id="t3-8"></a>3.8 خدمة النسخ الظلي (Volume Shadow Copy)
+
+<table align="center"><tr><td align="center" style="text-align:center">🧩 <b>التاسك 9:</b> <span dir="ltr">Volume Shadow Copy Service</span> (خدمة النسخ الظلي)</td></tr></table>
+
+<b>Volume Shadow Copy Service (VSS)</b> خدمة تنشئ <b>نسخًا ظلية (Shadow Copies)</b> من حالة القرص في لحظة معينة، وتسمى أيضًا Snapshot أو Point-in-time copy. وتحفظ هذه النسخ في مجلد النظام المحمي <code dir="ltr">System Volume Information</code>. وبها نستعيد ملفًا حُذف أو عُدّل بالخطأ، أو نعيد النظام كاملًا إلى حالة سابقة.
+
+ولتفعيل هذه الحماية ندخل <code dir="ltr">sysdm.cpl</code> ثم تبويب <code dir="ltr">System Protection</code> الذي رأيناه في الغرفة السابقة، ونختار القرص ونضغط <code dir="ltr">Configure</code>. وبعد التفعيل نجد المهام الآتية:
+
+<table dir="rtl" width="100%">
+<thead><tr><th align="center" style="text-align:center">المهمة</th><th align="center" style="text-align:center">وظيفتها</th></tr></thead>
+<tbody>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Create a restore point</code></td><td align="center" style="text-align:center">إنشاء نقطة استعادة يدويًا</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Perform system restore</code></td><td align="center" style="text-align:center">إعادة النظام إلى نقطة استعادة سابقة</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Configure restore settings</code></td><td align="center" style="text-align:center">تفعيل الحماية وتحديد المساحة المخصصة لها</td></tr>
+<tr><td dir="ltr" align="center" style="text-align:center"><code dir="ltr">Delete restore points</code></td><td align="center" style="text-align:center">حذف نقاط الاستعادة المحفوظة</td></tr>
+</tbody></table>
+
+والتطبيق العملي في الغرفة هو تهيئة النسخ الظلية من هذه الإعدادات المتقدمة.
+
+### <a id="t3-9"></a>3.9 الزاوية الأمنية: الاستغلال بأدوات ويندوز نفسها
+
+<table align="center"><tr><td align="center" style="text-align:center">🧩 <b>التاسك 10:</b> <span dir="ltr">Conclusion</span> (الخاتمة)</td></tr></table>
+
+من منظور المحلل، لا تكفي معرفة الميزات، فلكل ميزة وجه آخر يستهدفه المهاجم. فالنسخ الظلية والتحديثات وجدار الحماية والمضاد كلها أهداف، ولذلك نراقب أي محاولة لإضعافها. وأبرز ما نبحث عنه:
+
+<table dir="rtl" width="100%">
+<thead><tr><th align="center" style="text-align:center">الميزة</th><th align="center" style="text-align:center">ما يفعله المهاجم</th><th align="center" style="text-align:center">ما نراقبه</th></tr></thead>
+<tbody>
+<tr><td align="center" style="text-align:center">النسخ الظلية</td><td align="center" style="text-align:center">برامج الفدية تحذفها حتى لا يستطيع الضحية استعادة ملفاته</td><td align="center" style="text-align:center">أوامر حذف النسخ الظلية مثل <code dir="ltr">vssadmin delete shadows</code></td></tr>
+<tr><td align="center" style="text-align:center">المضاد (Defender)</td><td align="center" style="text-align:center">تعطيل الحماية اللحظية أو إضافة استثناءات لمجلدات الأدوات الضارة</td><td align="center" style="text-align:center">تغييرات <code dir="ltr">Exclusions</code> وإيقاف <code dir="ltr">Real-time protection</code></td></tr>
+<tr><td align="center" style="text-align:center">جدار الحماية</td><td align="center" style="text-align:center">إضافة قاعدة تفتح منفذًا لتسهيل الاتصال بالمهاجم</td><td align="center" style="text-align:center">قواعد الدخول الجديدة غير المعروفة</td></tr>
+<tr><td align="center" style="text-align:center"><code dir="ltr">UAC</code> والتحديثات</td><td align="center" style="text-align:center">تعطيلها لتسهيل رفع الصلاحيات واستغلال ثغرات قديمة</td><td align="center" style="text-align:center">مستوى <code dir="ltr">UAC</code> وتأخر التحديثات</td></tr>
+</tbody></table>
+
+ويربط هذا بتكتيك <b>Living Off The Land (LOTL)</b>، وهو أن يستغل المهاجم الأدوات المدمجة في ويندوز نفسها، مثل <code dir="ltr">PowerShell</code> و<code dir="ltr">cmd</code> و<code dir="ltr">WMI</code> والمهام المجدولة، بدل جلب برامج خارجية، فيتجنب الاكتشاف لأن هذه الأدوات موثوقة ويستخدمها الإداريون كل يوم. ولذلك لا يكفي أن نحكم على أداة بأنها نظامية، بل نسأل: من شغّلها؟ وبأي معاملات؟ ومن أين؟ وهل يتوافق ذلك مع عمل المستخدم؟
+
+ومن أدوات التتبع: تفعيل تسجيل إنشاء العمليات مع سطر أوامرها، وهو الحدث <code dir="ltr">4688</code> في سجل <code dir="ltr">Security</code>، وتسجيل أوامر PowerShell في الحدث <code dir="ltr">4104</code>.
+
+## <a id="cmds-3"></a>🧾 جدول أوامر الغرفة
+
+<table dir="rtl" width="100%">
+<thead><tr><th align="right" style="text-align:right">الأمر</th><th align="right" style="text-align:right">وظيفته</th></tr></thead>
+<tbody>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>control /name Microsoft.WindowsUpdate</code></td><td align="right" style="text-align:right">فتح Windows Update</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>WF.msc</code></td><td align="right" style="text-align:right">فتح جدار الحماية بالإعدادات المتقدمة</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>sysdm.cpl</code></td><td align="right" style="text-align:right">فتح خصائص النظام وتبويب System Protection</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>tpm.msc</code></td><td align="right" style="text-align:right">عرض حالة شريحة TPM</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>manage-bde -status</code></td><td align="right" style="text-align:right">عرض حالة تشفير BitLocker للأقراص</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>vssadmin list shadows</code></td><td align="right" style="text-align:right">عرض النسخ الظلية الموجودة</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>Get-MpComputerStatus</code></td><td align="right" style="text-align:right">عرض حالة Defender في PowerShell</td></tr>
+<tr><td dir="ltr" align="left" style="text-align:left"><code>Get-NetFirewallProfile</code></td><td align="right" style="text-align:right">عرض حالة ملفات تعريف الجدار في PowerShell</td></tr>
+</tbody></table>
+
+## 🛡 نصيحة للمحلل الأمني
+
+لا تحكم على الأداة بأنها نظامية فقط، فالمهاجم يستخدم أدوات ويندوز نفسها. انظر إلى من شغّلها وبأي معاملات ومن أين. وراقب كل ما يُضعف الحماية: إيقاف <code dir="ltr">Defender</code> أو إضافة <code dir="ltr">Exclusions</code> أو فتح منفذ في الجدار أو تعطيل <code dir="ltr">UAC</code> أو حذف النسخ الظلية، وتأكد من وجود نسخ احتياطية غير متصلة بالشبكة.
 
 </div>
